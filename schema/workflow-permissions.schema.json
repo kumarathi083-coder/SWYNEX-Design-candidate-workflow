@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://swynex.local/schemas/workflow-permissions.schema.json",
+  "title": "CandidateRecruiterWorkflowDefinition",
+  "description": "Schema validating the candidate and recruiter state machine and transition permission matrix.",
+  "type": "object",
+  "required": [
+    "workflow_name",
+    "version",
+    "input_fields",
+    "roles",
+    "states",
+    "transitions"
+  ],
+  "properties": {
+    "workflow_name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "input_fields": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 5
+    },
+    "roles": {
+      "type": "object",
+      "required": ["submitter_roles", "reviewer_roles"]
+    },
+    "states": {
+      "type": "object",
+      "required": ["pending", "open", "closed"],
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "candidate_state",
+          "recruiter_state",
+          "is_terminal"
+        ],
+        "properties": {
+          "candidate_state": { "type": "string" },
+          "recruiter_state": { "type": "string" },
+          "is_terminal": { "type": "boolean" }
+        }
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "transition_id",
+          "from_state",
+          "to_state",
+          "action",
+          "allowed_actors",
+          "requires_reason"
+        ],
+        "properties": {
+          "transition_id": { "type": "string" },
+          "from_state": { "type": ["string", "null"] },
+          "to_state": { "type": "string" },
+          "action": { "type": "string" },
+          "allowed_actors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["requester", "agent", "owner", "recruiter", "viewer"]
+            }
+          },
+          "requires_reason": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

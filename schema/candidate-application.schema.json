@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://swynex.local/schemas/candidate-application.schema.json",
+  "title": "CandidateApplicationRecord",
+  "description": "Schema for simulated recruitment portal application input records and enriched workflow output records.",
+  "type": "object",
+  "required": [
+    "application_id",
+    "role",
+    "status",
+    "submitted_date",
+    "reviewer_role"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "application_id": {
+      "type": "string",
+      "pattern": "^(APPLICATION|SYNTH)-[0-9]{4}$",
+      "description": "Synthetic identifier preserved as text (e.g., APPLICATION-0001 or clearly labeled SYNTH-0001)."
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "requester",
+        "agent",
+        "owner"
+      ],
+      "description": "Originating applicant/submitter role in the fictional practice schema."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "open",
+        "closed"
+      ],
+      "description": "Current workflow state."
+    },
+    "submitted_date": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Submission timestamp. Data dictionary unit is ISO date/time (ISO-8601); practice input contains placeholder strings ('Submitted Date 1'..'Submitted Date 5') which are flagged without silent mutation."
+    },
+    "reviewer_role": {
+      "type": "string",
+      "enum": [
+        "recruiter",
+        "viewer"
+      ],
+      "description": "Assigned reviewer permission role."
+    }
+  },
+  "$defs": {
+    "WorkingOutputRecord": {
+      "type": "object",
+      "required": [
+        "application_id",
+        "role",
+        "status",
+        "submitted_date",
+        "reviewer_role",
+        "candidate_state",
+        "recruiter_state",
+        "submitted_date_is_iso",
+        "validation_status",
+        "validation_notes",
+        "submitter_allowed_transitions",
+        "reviewer_allowed_transitions",
+        "requires_recruiter_assignment"
+      ],
+      "properties": {
+        "application_id": { "$ref": "#/properties/application_id" },
+        "role": { "$ref": "#/properties/role" },
+        "status": { "$ref": "#/properties/status" },
+        "submitted_date": { "$ref": "#/properties/submitted_date" },
+        "reviewer_role": { "$ref": "#/properties/reviewer_role" },
+        "candidate_state": {
+          "type": "string",
+          "enum": [
+            "SUBMITTED_AWAITING_SCREENING",
+            "UNDER_ACTIVE_EVALUATION",
+            "APPLICATION_CLOSED",
+            "INVALID"
+          ]
+        },
+        "recruiter_state": {
+          "type": "string",
+          "enum": [
+            "INTAKE_TRIAGE",
+            "ACTIVE_PIPELINE",
+            "DECISION_ARCHIVED",
+            "INVALID"
+          ]
+        },
+        "submitted_date_is_iso": {
+          "type": "boolean"
+        },
+        "validation_status": {
+          "type": "string",
+          "enum": [
+            "VALID",
+            "VALID_WITH_DATE_FORMAT_WARNING",
+            "INVALID"
+          ]
+        },
+        "validation_notes": {
+          "type": "string"
+        },
+        "submitter_allowed_transitions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "reviewer_allowed_transitions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "requires_recruiter_assignment": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
