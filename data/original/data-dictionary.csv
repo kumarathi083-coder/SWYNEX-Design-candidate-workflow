@@ -1,0 +1,6 @@
+field,example,meaning_or_unit
+application_id,APPLICATION-0001,Synthetic identifier; preserve as text
+role,owner,Role; fictional practice value
+status,pending,Status; fictional practice value
+submitted_date,Submitted Date 1,ISO date/time
+reviewer_role,recruiter,Reviewer role; fictional practice value

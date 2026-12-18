@@ -1,0 +1,25 @@
+application_id,role,status,submitted_date,reviewer_role
+APPLICATION-0001,owner,pending,Submitted Date 1,recruiter
+APPLICATION-0002,agent,pending,Submitted Date 2,viewer
+APPLICATION-0003,owner,pending,Submitted Date 3,viewer
+APPLICATION-0004,requester,closed,Submitted Date 4,recruiter
+APPLICATION-0005,agent,closed,Submitted Date 5,viewer
+APPLICATION-0006,requester,pending,Submitted Date 1,recruiter
+APPLICATION-0007,owner,closed,Submitted Date 2,recruiter
+APPLICATION-0008,agent,pending,Submitted Date 3,recruiter
+APPLICATION-0009,agent,pending,Submitted Date 4,recruiter
+APPLICATION-0010,requester,closed,Submitted Date 5,viewer
+APPLICATION-0011,agent,open,Submitted Date 1,recruiter
+APPLICATION-0012,owner,closed,Submitted Date 2,recruiter
+APPLICATION-0013,owner,pending,Submitted Date 3,recruiter
+APPLICATION-0014,requester,pending,Submitted Date 4,recruiter
+APPLICATION-0015,owner,open,Submitted Date 5,viewer
+APPLICATION-0016,owner,open,Submitted Date 1,recruiter
+APPLICATION-0017,owner,open,Submitted Date 2,recruiter
+APPLICATION-0018,requester,open,Submitted Date 3,recruiter
+APPLICATION-0019,agent,pending,Submitted Date 4,viewer
+APPLICATION-0020,requester,open,Submitted Date 5,recruiter
+APPLICATION-0021,agent,pending,Submitted Date 1,viewer
+APPLICATION-0022,owner,open,Submitted Date 2,recruiter
+APPLICATION-0023,agent,open,Submitted Date 3,viewer
+APPLICATION-0024,owner,open,Submitted Date 4,viewer
