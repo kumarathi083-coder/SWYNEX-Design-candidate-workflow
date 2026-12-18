@@ -1,0 +1,7 @@
+application_id,role,status,submitted_date,reviewer_role,synthetic_case_label
+SYNTH-0001,requester,pending,2026-01-15T09:30:00Z,recruiter,[SYNTHETIC] Normal valid ISO-8601 input
+SYNTH-0002,,pending,2026-01-15T10:00:00Z,recruiter,[SYNTHETIC] Missing required role field
+SYNTH-0003,agent,open,,viewer,[SYNTHETIC] Missing required submitted_date field
+SYNTH-0004,owner,archived,2026-01-15T11:00:00Z,recruiter,[SYNTHETIC] Constraint violation - invalid status enum
+SYNTH-0005,requester,pending,2026-01-15T12:00:00Z,admin,[SYNTHETIC] Constraint violation - invalid reviewer_role enum
+bad-id,requester,pending,2026-01-15T13:00:00Z,recruiter,[SYNTHETIC] Constraint violation - invalid application_id format

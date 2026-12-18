@@ -1,0 +1,62 @@
+[
+  {
+    "test_id": "TR-TEST-01",
+    "label": "[SYNTHETIC] Recruiter advances pending application to open",
+    "application_id": "SYNTH-0001",
+    "from_state": "pending",
+    "to_state": "open",
+    "actor_role": "recruiter",
+    "reason": "",
+    "expected_allowed": true
+  },
+  {
+    "test_id": "TR-TEST-02",
+    "label": "[SYNTHETIC] Viewer attempts unauthorized pending -> open transition",
+    "application_id": "SYNTH-0001",
+    "from_state": "pending",
+    "to_state": "open",
+    "actor_role": "viewer",
+    "reason": "",
+    "expected_allowed": false
+  },
+  {
+    "test_id": "TR-TEST-03",
+    "label": "[SYNTHETIC] Requester attempts unauthorized self-approval pending -> open",
+    "application_id": "SYNTH-0001",
+    "from_state": "pending",
+    "to_state": "open",
+    "actor_role": "requester",
+    "reason": "",
+    "expected_allowed": false
+  },
+  {
+    "test_id": "TR-TEST-04",
+    "label": "[SYNTHETIC] Prohibited closed -> pending transition by owner",
+    "application_id": "SYNTH-0001",
+    "from_state": "closed",
+    "to_state": "pending",
+    "actor_role": "owner",
+    "reason": "Re-triage attempt",
+    "expected_allowed": false
+  },
+  {
+    "test_id": "TR-TEST-05",
+    "label": "[SYNTHETIC] Owner reopens closed -> open without required audit reason",
+    "application_id": "SYNTH-0001",
+    "from_state": "closed",
+    "to_state": "open",
+    "actor_role": "owner",
+    "reason": "",
+    "expected_allowed": false
+  },
+  {
+    "test_id": "TR-TEST-06",
+    "label": "[SYNTHETIC] Owner reopens closed -> open with valid audit reason",
+    "application_id": "SYNTH-0001",
+    "from_state": "closed",
+    "to_state": "open",
+    "actor_role": "owner",
+    "reason": "Candidate requested reconsideration for reopened req",
+    "expected_allowed": true
+  }
+]
