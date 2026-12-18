@@ -1,0 +1,51 @@
+﻿{
+    "generated_at_utc":  "2026-12-18T13:01:59Z",
+    "source_file":  "data/original/practice-data.csv",
+    "total_records":  24,
+    "valid_strict_count":  0,
+    "valid_with_date_warning_count":  24,
+    "invalid_count":  0,
+    "requires_recruiter_assignment":  7,
+    "status_breakdown":  [
+                             {
+                                 "status":  "pending",
+                                 "count":  10
+                             },
+                             {
+                                 "status":  "closed",
+                                 "count":  5
+                             },
+                             {
+                                 "status":  "open",
+                                 "count":  9
+                             }
+                         ],
+    "candidate_state_breakdown":  [
+                                      {
+                                          "candidate_state":  "SUBMITTED_AWAITING_SCREENING",
+                                          "count":  10
+                                      },
+                                      {
+                                          "candidate_state":  "APPLICATION_CLOSED",
+                                          "count":  5
+                                      },
+                                      {
+                                          "candidate_state":  "UNDER_ACTIVE_EVALUATION",
+                                          "count":  9
+                                      }
+                                  ],
+    "recruiter_state_breakdown":  [
+                                      {
+                                          "recruiter_state":  "INTAKE_TRIAGE",
+                                          "count":  10
+                                      },
+                                      {
+                                          "recruiter_state":  "DECISION_ARCHIVED",
+                                          "count":  5
+                                      },
+                                      {
+                                          "recruiter_state":  "ACTIVE_PIPELINE",
+                                          "count":  9
+                                      }
+                                  ]
+}

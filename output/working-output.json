@@ -1,0 +1,456 @@
+﻿[
+    {
+        "application_id":  "APPLICATION-0001",
+        "role":  "owner",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 1",
+        "reviewer_role":  "recruiter",
+        "candidate_state":  "SUBMITTED_AWAITING_SCREENING",
+        "recruiter_state":  "INTAKE_TRIAGE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 1\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  [
+                                              "pending-\u003eopen (ADVANCE_TO_ACTIVE_PIPELINE)",
+                                              "pending-\u003eclosed (REJECT_OR_WITHDRAW_PENDING)"
+                                          ],
+        "reviewer_allowed_transitions":  [
+                                             "pending-\u003eopen (ADVANCE_TO_ACTIVE_PIPELINE)",
+                                             "pending-\u003eclosed (REJECT_OR_WITHDRAW_PENDING)"
+                                         ],
+        "requires_recruiter_assignment":  false
+    },
+    {
+        "application_id":  "APPLICATION-0002",
+        "role":  "agent",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 2",
+        "reviewer_role":  "viewer",
+        "candidate_state":  "SUBMITTED_AWAITING_SCREENING",
+        "recruiter_state":  "INTAKE_TRIAGE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 2\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  "pending-\u003eclosed (REJECT_OR_WITHDRAW_PENDING)",
+        "reviewer_allowed_transitions":  {
+
+                                         },
+        "requires_recruiter_assignment":  true
+    },
+    {
+        "application_id":  "APPLICATION-0003",
+        "role":  "owner",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 3",
+        "reviewer_role":  "viewer",
+        "candidate_state":  "SUBMITTED_AWAITING_SCREENING",
+        "recruiter_state":  "INTAKE_TRIAGE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 3\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  [
+                                              "pending-\u003eopen (ADVANCE_TO_ACTIVE_PIPELINE)",
+                                              "pending-\u003eclosed (REJECT_OR_WITHDRAW_PENDING)"
+                                          ],
+        "reviewer_allowed_transitions":  {
+
+                                         },
+        "requires_recruiter_assignment":  true
+    },
+    {
+        "application_id":  "APPLICATION-0004",
+        "role":  "requester",
+        "status":  "closed",
+        "submitted_date":  "Submitted Date 4",
+        "reviewer_role":  "recruiter",
+        "candidate_state":  "APPLICATION_CLOSED",
+        "recruiter_state":  "DECISION_ARCHIVED",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 4\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  {
+
+                                          },
+        "reviewer_allowed_transitions":  {
+
+                                         },
+        "requires_recruiter_assignment":  false
+    },
+    {
+        "application_id":  "APPLICATION-0005",
+        "role":  "agent",
+        "status":  "closed",
+        "submitted_date":  "Submitted Date 5",
+        "reviewer_role":  "viewer",
+        "candidate_state":  "APPLICATION_CLOSED",
+        "recruiter_state":  "DECISION_ARCHIVED",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 5\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  {
+
+                                          },
+        "reviewer_allowed_transitions":  {
+
+                                         },
+        "requires_recruiter_assignment":  false
+    },
+    {
+        "application_id":  "APPLICATION-0006",
+        "role":  "requester",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 1",
+        "reviewer_role":  "recruiter",
+        "candidate_state":  "SUBMITTED_AWAITING_SCREENING",
+        "recruiter_state":  "INTAKE_TRIAGE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 1\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  "pending-\u003eclosed (REJECT_OR_WITHDRAW_PENDING)",
+        "reviewer_allowed_transitions":  [
+                                             "pending-\u003eopen (ADVANCE_TO_ACTIVE_PIPELINE)",
+                                             "pending-\u003eclosed (REJECT_OR_WITHDRAW_PENDING)"
+                                         ],
+        "requires_recruiter_assignment":  false
+    },
+    {
+        "application_id":  "APPLICATION-0007",
+        "role":  "owner",
+        "status":  "closed",
+        "submitted_date":  "Submitted Date 2",
+        "reviewer_role":  "recruiter",
+        "candidate_state":  "APPLICATION_CLOSED",
+        "recruiter_state":  "DECISION_ARCHIVED",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 2\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  "closed-\u003eopen (REOPEN_CLOSED_APPLICATION)",
+        "reviewer_allowed_transitions":  {
+
+                                         },
+        "requires_recruiter_assignment":  false
+    },
+    {
+        "application_id":  "APPLICATION-0008",
+        "role":  "agent",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 3",
+        "reviewer_role":  "recruiter",
+        "candidate_state":  "SUBMITTED_AWAITING_SCREENING",
+        "recruiter_state":  "INTAKE_TRIAGE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 3\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  "pending-\u003eclosed (REJECT_OR_WITHDRAW_PENDING)",
+        "reviewer_allowed_transitions":  [
+                                             "pending-\u003eopen (ADVANCE_TO_ACTIVE_PIPELINE)",
+                                             "pending-\u003eclosed (REJECT_OR_WITHDRAW_PENDING)"
+                                         ],
+        "requires_recruiter_assignment":  false
+    },
+    {
+        "application_id":  "APPLICATION-0009",
+        "role":  "agent",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 4",
+        "reviewer_role":  "recruiter",
+        "candidate_state":  "SUBMITTED_AWAITING_SCREENING",
+        "recruiter_state":  "INTAKE_TRIAGE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 4\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  "pending-\u003eclosed (REJECT_OR_WITHDRAW_PENDING)",
+        "reviewer_allowed_transitions":  [
+                                             "pending-\u003eopen (ADVANCE_TO_ACTIVE_PIPELINE)",
+                                             "pending-\u003eclosed (REJECT_OR_WITHDRAW_PENDING)"
+                                         ],
+        "requires_recruiter_assignment":  false
+    },
+    {
+        "application_id":  "APPLICATION-0010",
+        "role":  "requester",
+        "status":  "closed",
+        "submitted_date":  "Submitted Date 5",
+        "reviewer_role":  "viewer",
+        "candidate_state":  "APPLICATION_CLOSED",
+        "recruiter_state":  "DECISION_ARCHIVED",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 5\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  {
+
+                                          },
+        "reviewer_allowed_transitions":  {
+
+                                         },
+        "requires_recruiter_assignment":  false
+    },
+    {
+        "application_id":  "APPLICATION-0011",
+        "role":  "agent",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 1",
+        "reviewer_role":  "recruiter",
+        "candidate_state":  "UNDER_ACTIVE_EVALUATION",
+        "recruiter_state":  "ACTIVE_PIPELINE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 1\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  {
+
+                                          },
+        "reviewer_allowed_transitions":  [
+                                             "open-\u003epending (RETURN_TO_PENDING_HOLD)",
+                                             "open-\u003eclosed (FINALIZE_OR_WITHDRAW_OPEN)"
+                                         ],
+        "requires_recruiter_assignment":  false
+    },
+    {
+        "application_id":  "APPLICATION-0012",
+        "role":  "owner",
+        "status":  "closed",
+        "submitted_date":  "Submitted Date 2",
+        "reviewer_role":  "recruiter",
+        "candidate_state":  "APPLICATION_CLOSED",
+        "recruiter_state":  "DECISION_ARCHIVED",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 2\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  "closed-\u003eopen (REOPEN_CLOSED_APPLICATION)",
+        "reviewer_allowed_transitions":  {
+
+                                         },
+        "requires_recruiter_assignment":  false
+    },
+    {
+        "application_id":  "APPLICATION-0013",
+        "role":  "owner",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 3",
+        "reviewer_role":  "recruiter",
+        "candidate_state":  "SUBMITTED_AWAITING_SCREENING",
+        "recruiter_state":  "INTAKE_TRIAGE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 3\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  [
+                                              "pending-\u003eopen (ADVANCE_TO_ACTIVE_PIPELINE)",
+                                              "pending-\u003eclosed (REJECT_OR_WITHDRAW_PENDING)"
+                                          ],
+        "reviewer_allowed_transitions":  [
+                                             "pending-\u003eopen (ADVANCE_TO_ACTIVE_PIPELINE)",
+                                             "pending-\u003eclosed (REJECT_OR_WITHDRAW_PENDING)"
+                                         ],
+        "requires_recruiter_assignment":  false
+    },
+    {
+        "application_id":  "APPLICATION-0014",
+        "role":  "requester",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 4",
+        "reviewer_role":  "recruiter",
+        "candidate_state":  "SUBMITTED_AWAITING_SCREENING",
+        "recruiter_state":  "INTAKE_TRIAGE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 4\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  "pending-\u003eclosed (REJECT_OR_WITHDRAW_PENDING)",
+        "reviewer_allowed_transitions":  [
+                                             "pending-\u003eopen (ADVANCE_TO_ACTIVE_PIPELINE)",
+                                             "pending-\u003eclosed (REJECT_OR_WITHDRAW_PENDING)"
+                                         ],
+        "requires_recruiter_assignment":  false
+    },
+    {
+        "application_id":  "APPLICATION-0015",
+        "role":  "owner",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 5",
+        "reviewer_role":  "viewer",
+        "candidate_state":  "UNDER_ACTIVE_EVALUATION",
+        "recruiter_state":  "ACTIVE_PIPELINE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 5\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  [
+                                              "open-\u003epending (RETURN_TO_PENDING_HOLD)",
+                                              "open-\u003eclosed (FINALIZE_OR_WITHDRAW_OPEN)"
+                                          ],
+        "reviewer_allowed_transitions":  {
+
+                                         },
+        "requires_recruiter_assignment":  true
+    },
+    {
+        "application_id":  "APPLICATION-0016",
+        "role":  "owner",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 1",
+        "reviewer_role":  "recruiter",
+        "candidate_state":  "UNDER_ACTIVE_EVALUATION",
+        "recruiter_state":  "ACTIVE_PIPELINE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 1\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  [
+                                              "open-\u003epending (RETURN_TO_PENDING_HOLD)",
+                                              "open-\u003eclosed (FINALIZE_OR_WITHDRAW_OPEN)"
+                                          ],
+        "reviewer_allowed_transitions":  [
+                                             "open-\u003epending (RETURN_TO_PENDING_HOLD)",
+                                             "open-\u003eclosed (FINALIZE_OR_WITHDRAW_OPEN)"
+                                         ],
+        "requires_recruiter_assignment":  false
+    },
+    {
+        "application_id":  "APPLICATION-0017",
+        "role":  "owner",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 2",
+        "reviewer_role":  "recruiter",
+        "candidate_state":  "UNDER_ACTIVE_EVALUATION",
+        "recruiter_state":  "ACTIVE_PIPELINE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 2\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  [
+                                              "open-\u003epending (RETURN_TO_PENDING_HOLD)",
+                                              "open-\u003eclosed (FINALIZE_OR_WITHDRAW_OPEN)"
+                                          ],
+        "reviewer_allowed_transitions":  [
+                                             "open-\u003epending (RETURN_TO_PENDING_HOLD)",
+                                             "open-\u003eclosed (FINALIZE_OR_WITHDRAW_OPEN)"
+                                         ],
+        "requires_recruiter_assignment":  false
+    },
+    {
+        "application_id":  "APPLICATION-0018",
+        "role":  "requester",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 3",
+        "reviewer_role":  "recruiter",
+        "candidate_state":  "UNDER_ACTIVE_EVALUATION",
+        "recruiter_state":  "ACTIVE_PIPELINE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 3\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  "open-\u003eclosed (FINALIZE_OR_WITHDRAW_OPEN)",
+        "reviewer_allowed_transitions":  [
+                                             "open-\u003epending (RETURN_TO_PENDING_HOLD)",
+                                             "open-\u003eclosed (FINALIZE_OR_WITHDRAW_OPEN)"
+                                         ],
+        "requires_recruiter_assignment":  false
+    },
+    {
+        "application_id":  "APPLICATION-0019",
+        "role":  "agent",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 4",
+        "reviewer_role":  "viewer",
+        "candidate_state":  "SUBMITTED_AWAITING_SCREENING",
+        "recruiter_state":  "INTAKE_TRIAGE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 4\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  "pending-\u003eclosed (REJECT_OR_WITHDRAW_PENDING)",
+        "reviewer_allowed_transitions":  {
+
+                                         },
+        "requires_recruiter_assignment":  true
+    },
+    {
+        "application_id":  "APPLICATION-0020",
+        "role":  "requester",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 5",
+        "reviewer_role":  "recruiter",
+        "candidate_state":  "UNDER_ACTIVE_EVALUATION",
+        "recruiter_state":  "ACTIVE_PIPELINE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 5\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  "open-\u003eclosed (FINALIZE_OR_WITHDRAW_OPEN)",
+        "reviewer_allowed_transitions":  [
+                                             "open-\u003epending (RETURN_TO_PENDING_HOLD)",
+                                             "open-\u003eclosed (FINALIZE_OR_WITHDRAW_OPEN)"
+                                         ],
+        "requires_recruiter_assignment":  false
+    },
+    {
+        "application_id":  "APPLICATION-0021",
+        "role":  "agent",
+        "status":  "pending",
+        "submitted_date":  "Submitted Date 1",
+        "reviewer_role":  "viewer",
+        "candidate_state":  "SUBMITTED_AWAITING_SCREENING",
+        "recruiter_state":  "INTAKE_TRIAGE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 1\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  "pending-\u003eclosed (REJECT_OR_WITHDRAW_PENDING)",
+        "reviewer_allowed_transitions":  {
+
+                                         },
+        "requires_recruiter_assignment":  true
+    },
+    {
+        "application_id":  "APPLICATION-0022",
+        "role":  "owner",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 2",
+        "reviewer_role":  "recruiter",
+        "candidate_state":  "UNDER_ACTIVE_EVALUATION",
+        "recruiter_state":  "ACTIVE_PIPELINE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 2\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  [
+                                              "open-\u003epending (RETURN_TO_PENDING_HOLD)",
+                                              "open-\u003eclosed (FINALIZE_OR_WITHDRAW_OPEN)"
+                                          ],
+        "reviewer_allowed_transitions":  [
+                                             "open-\u003epending (RETURN_TO_PENDING_HOLD)",
+                                             "open-\u003eclosed (FINALIZE_OR_WITHDRAW_OPEN)"
+                                         ],
+        "requires_recruiter_assignment":  false
+    },
+    {
+        "application_id":  "APPLICATION-0023",
+        "role":  "agent",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 3",
+        "reviewer_role":  "viewer",
+        "candidate_state":  "UNDER_ACTIVE_EVALUATION",
+        "recruiter_state":  "ACTIVE_PIPELINE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 3\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  {
+
+                                          },
+        "reviewer_allowed_transitions":  {
+
+                                         },
+        "requires_recruiter_assignment":  true
+    },
+    {
+        "application_id":  "APPLICATION-0024",
+        "role":  "owner",
+        "status":  "open",
+        "submitted_date":  "Submitted Date 4",
+        "reviewer_role":  "viewer",
+        "candidate_state":  "UNDER_ACTIVE_EVALUATION",
+        "recruiter_state":  "ACTIVE_PIPELINE",
+        "submitted_date_is_iso":  false,
+        "validation_status":  "VALID_WITH_DATE_FORMAT_WARNING",
+        "validation_notes":  "submitted_date \u0027Submitted Date 4\u0027 is a non-ISO placeholder; preserved verbatim per data-dictionary rule.",
+        "submitter_allowed_transitions":  [
+                                              "open-\u003epending (RETURN_TO_PENDING_HOLD)",
+                                              "open-\u003eclosed (FINALIZE_OR_WITHDRAW_OPEN)"
+                                          ],
+        "reviewer_allowed_transitions":  {
+
+                                         },
+        "requires_recruiter_assignment":  true
+    }
+]
