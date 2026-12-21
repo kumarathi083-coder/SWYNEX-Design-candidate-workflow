@@ -6,29 +6,34 @@
   <title>Recruitment Portal</title>
   <style>
     :root {
-      --bg: #f4f7fc;
+      --bg: #f4f6f8;
       --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --border: #e6ecf5;
-      --text: #1e293b;
+      --surface-soft: #f7f9fb;
+      --border: #e1e6ec;
+      --text: #1f2937;
       --muted: #64748b;
-      --purple: #6c5ce7;
-      --green: #10b981;
-      --amber: #f59e0b;
-      --red: #ef4444;
-      --blue: #0ea5e9;
-      --blue-soft: rgba(14, 165, 233, 0.12);
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
+      --purple: #5b5f97;
+      --green: #2e7d63;
+      --amber: #b7791f;
+      --red: #b45353;
+      --blue: #2f5d8a;
+      --blue-soft: rgba(47, 93, 138, 0.1);
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
     body.dark {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-soft: #1a2642;
-      --border: #253354;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --blue-soft: rgba(56, 189, 248, 0.14);
-      --shadow: 0 12px 30px rgba(2, 6, 23, 0.45);
+      --bg: #11161d;
+      --surface: #18202b;
+      --surface-soft: #202a38;
+      --border: #2c384a;
+      --text: #e5e9f0;
+      --muted: #98a2b3;
+      --purple: #7d82b8;
+      --green: #4f9a80;
+      --amber: #cfa15a;
+      --red: #c97a7a;
+      --blue: #6b93bd;
+      --blue-soft: rgba(107, 147, 189, 0.14);
+      --shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
     }
     * { box-sizing: border-box; }
     body {
@@ -70,7 +75,7 @@
     }
     .brand-icon {
       width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
-      background: linear-gradient(135deg, #2563eb, #6c5ce7);
+      background: #2f5d8a;
       display: grid; place-items: center;
       color: #fff; font-weight: 800; font-size: 0.9rem;
     }
@@ -86,7 +91,7 @@
     .origin-row { display: flex; align-items: center; gap: 10px; }
     .avatar-circle {
       width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
-      background: linear-gradient(135deg, #0ea5e9, #6c5ce7);
+      background: #475569;
       color: #fff; font-weight: 700; font-size: 0.82rem;
       display: grid; place-items: center;
     }
@@ -194,12 +199,12 @@
 
     .svg-stage { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 10px; margin-bottom: 14px; }
     .node-group { cursor: pointer; }
-    .node-active { filter: drop-shadow(0 0 10px rgba(14,165,233,0.42)); }
-    .edge-path { fill: none; stroke-width: 2.2; }
-    .edge-allowed { stroke: #10b981; stroke-dasharray: 6 4; animation: flowDash 1.2s linear infinite; }
+    .node-active rect { stroke-width: 3; }
+    .edge-path { fill: none; stroke-width: 2; }
+    .edge-allowed { stroke: var(--green); stroke-dasharray: 6 4; animation: flowDash 1.2s linear infinite; }
     .edge-denied { stroke: #cbd5e1; }
     body.dark .edge-denied { stroke: #475569; }
-    .edge-prohibited { stroke: rgba(239,68,68,0.55); stroke-dasharray: 3 4; }
+    .edge-prohibited { stroke: var(--red); stroke-dasharray: 3 4; opacity: 0.7; }
     @keyframes flowDash { to { stroke-dashoffset: -20; } }
 
     .dual-lens { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
@@ -361,9 +366,9 @@
               <div class="svg-stage">
                 <svg viewBox="0 0 760 225" style="width:100%; height:auto; display:block;">
                   <defs>
-                    <marker id="arrow-allow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" /></marker>
+                    <marker id="arrow-allow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d63" /></marker>
                     <marker id="arrow-deny" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" /></marker>
-                    <marker id="arrow-prohibit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" /></marker>
+                    <marker id="arrow-prohibit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b45353" /></marker>
                   </defs>
                   <path id="edge-pending-open" d="M 215 88 Q 295 45 375 88" class="edge-path" />
                   <path id="edge-open-pending" d="M 375 128 Q 295 168 215 128" class="edge-path" />
@@ -377,23 +382,23 @@
                   <text x="585" y="58" text-anchor="middle" font-size="10" fill="var(--muted)">TR-05</text>
                   <text x="585" y="164" text-anchor="middle" font-size="10" fill="var(--muted)">TR-06 (owner)</text>
                   <text x="395" y="198" text-anchor="middle" font-size="10" fill="var(--muted)">TR-03: pending &rarr; closed</text>
-                  <text x="395" y="18" text-anchor="middle" font-size="10" fill="#ef4444">Prohibited: closed &rarr; pending</text>
+                  <text x="395" y="18" text-anchor="middle" font-size="10" fill="var(--red)">Prohibited: closed &rarr; pending</text>
 
                   <g class="node-group" id="node-pending" onclick="attemptTransition('pending')">
-                    <rect x="35" y="68" width="180" height="78" rx="14" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="2" />
-                    <text x="125" y="93" text-anchor="middle" font-size="14" font-weight="800" fill="#d97706">PENDING</text>
+                    <rect x="35" y="68" width="180" height="78" rx="14" fill="rgba(183,121,31,0.1)" stroke="var(--amber)" stroke-width="2" />
+                    <text x="125" y="93" text-anchor="middle" font-size="14" font-weight="800" fill="var(--amber)">PENDING</text>
                     <text x="125" y="112" text-anchor="middle" font-size="10" fill="var(--text)">Candidate: Awaiting Screen</text>
                     <text x="125" y="128" text-anchor="middle" font-size="10" fill="var(--muted)">Recruiter: Intake Triage</text>
                   </g>
                   <g class="node-group" id="node-open" onclick="attemptTransition('open')">
-                    <rect x="375" y="68" width="180" height="78" rx="14" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2" />
-                    <text x="465" y="93" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">OPEN</text>
+                    <rect x="375" y="68" width="180" height="78" rx="14" fill="rgba(46,125,99,0.1)" stroke="var(--green)" stroke-width="2" />
+                    <text x="465" y="93" text-anchor="middle" font-size="14" font-weight="800" fill="var(--green)">OPEN</text>
                     <text x="465" y="112" text-anchor="middle" font-size="10" fill="var(--text)">Candidate: Under Evaluation</text>
                     <text x="465" y="128" text-anchor="middle" font-size="10" fill="var(--muted)">Recruiter: Active Pipeline</text>
                   </g>
                   <g class="node-group" id="node-closed" onclick="attemptTransition('closed')">
-                    <rect x="615" y="68" width="125" height="78" rx="14" fill="rgba(14,165,233,0.14)" stroke="#0ea5e9" stroke-width="2" />
-                    <text x="677" y="93" text-anchor="middle" font-size="14" font-weight="800" fill="#0284c7">CLOSED</text>
+                    <rect x="615" y="68" width="125" height="78" rx="14" fill="rgba(47,93,138,0.1)" stroke="var(--blue)" stroke-width="2" />
+                    <text x="677" y="93" text-anchor="middle" font-size="14" font-weight="800" fill="var(--blue)">CLOSED</text>
                     <text x="677" y="112" text-anchor="middle" font-size="10" fill="var(--text)">App Closed</text>
                     <text x="677" y="128" text-anchor="middle" font-size="10" fill="var(--muted)">Archived</text>
                   </g>
