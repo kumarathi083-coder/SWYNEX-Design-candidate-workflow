@@ -1,7 +1,7 @@
-# SWYNEX — Design Candidate Workflow (Task 01)
+# SWYNEX — Recruitment Portal: Design Candidate Workflow (Task 01)
 
 > **Curriculum V2 / Task 01 — Full Stack Development Internship**  
-> Simulated recruitment portal workflow mapping **candidate** and **recruiter** states with **role-based transition permissions**, JSON schemas, original-to-output processing, and automated validation evidence.  
+> Simulated recruitment portal workflow mapping **candidate** and **recruiter** states with **role-based transition permissions**, JSON schemas, original-to-output processing, automated validation evidence, and a local interactive web portal.  
 > *All records and identifiers in this repository are fictional/synthetic practice inputs.*
 
 ---
@@ -14,16 +14,17 @@
 | [data/original/data-dictionary.csv](data/original/data-dictionary.csv) | Original field definitions and expected units (`ISO date/time` for `submitted_date`) |
 | [data/original/mock-input.json](data/original/mock-input.json) | Untouched original JSON representation of the 24 practice records |
 | [data/original/validation-template.csv](data/original/validation-template.csv) | Original validation test template (`T01`–`T03`) |
-| [data/synthetic/synthetic-edge-cases.csv](data/synthetic/synthetic-edge-cases.csv) | Clearly labeled `[SYNTHETIC]` edge cases (normal ISO input, missing fields, constraint violations) |
-| [data/synthetic/synthetic-transition-tests.json](data/synthetic/synthetic-transition-tests.json) | Clearly labeled `[SYNTHETIC]` RBAC & state transition test cases |
-| [work/initial-assumptions.md](work/initial-assumptions.md) | Initial audit, field distributions, input assumptions, and planned changes recorded prior to transformation |
-| [schema/candidate-application.schema.json](schema/candidate-application.schema.json) | JSON Schema (Draft 2020-12) for input and enriched working output records |
+| [data/synthetic/synthetic-edge-cases.csv](data/synthetic/synthetic-edge-cases.csv) | Labeled `[SYNTHETIC]` edge cases (valid ISO input, missing fields, constraint violations) |
+| [data/synthetic/synthetic-transition-tests.json](data/synthetic/synthetic-transition-tests.json) | Labeled `[SYNTHETIC]` RBAC & state transition test cases |
+| [work/initial-assumptions.md](work/initial-assumptions.md) | Pre-transformation input audit, field distributions, assumptions, and planned changes |
+| [schema/candidate-application.schema.json](schema/candidate-application.schema.json) | JSON Schema (Draft 2020-12) for raw input and enriched working output records |
 | [schema/workflow-permissions.schema.json](schema/workflow-permissions.schema.json) | JSON Schema for the workflow state machine and transition permission matrix |
 | [workflow/candidate-recruiter-workflow.json](workflow/candidate-recruiter-workflow.json) | Machine-readable candidate/recruiter state mapping and RBAC transition rules |
-| [workflow/WORKFLOW.md](workflow/WORKFLOW.md) | Visual Mermaid diagrams, transition permission matrix, and original-to-output flow |
-| [scripts/run-workflow.ps1](scripts/run-workflow.ps1) | Reproducible Windows PowerShell 5.1 workflow processor and automated test runner |
-| [scripts/serve-localhost.ps1](scripts/serve-localhost.ps1) | Localhost HTTP portal & REST API server (`http://localhost:8080/`) |
-| [web/index.html](web/index.html) | Interactive Candidate & Recruiter Workflow Portal UI |
+| [workflow/WORKFLOW.md](workflow/WORKFLOW.md) | Mermaid state diagram, RBAC matrix, and original-to-output workflow |
+| [scripts/run-workflow.ps1](scripts/run-workflow.ps1) | Zero-dependency Windows PowerShell 5.1 workflow processor and automated test runner |
+| [scripts/serve-localhost.ps1](scripts/serve-localhost.ps1) | Localhost HTTP server & REST API (`http://localhost:8080/`) |
+| [start_local.py](start_local.py) | Self-contained Python local launcher & file verifier (`py start_local.py`) |
+| [web/index.html](web/index.html) | Interactive **Recruitment Portal** UI with origin-aware menu, SVG state machine, and light/dark mode (matte palette) |
 | [output/working-output.csv](output/working-output.csv) | Processed working output (CSV) preserving all 5 original fields + mapped states & permissions |
 | [output/working-output.json](output/working-output.json) | Processed working output (JSON) |
 | [output/audit-summary.json](output/audit-summary.json) | Aggregate counts and validation summary across the 24 practice records |
@@ -32,32 +33,33 @@
 
 ---
 
-## 2. Tools & Reproducible Setup
+## 2. Original-to-Output Workflow
 
-- **Runtime:** Built-in Windows PowerShell 5.1 (zero external packages or network access required)
-- **Specs & Modeling:** JSON Schema (Draft 2020-12), JSON state machine definition, Mermaid diagrams, CSV/JSON datasets
-
-### Reproduce Locally
-Run the workflow processor and validation suite from the repository root:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-workflow.ps1
+```mermaid
+flowchart LR
+    A["Original Inputs\n(data/original/practice-data.csv,\ndata-dictionary.csv, mock-input.json)"] --> B["Schema Validation\n(schema/candidate-application.schema.json)"]
+    W["Workflow & RBAC Rules\n(workflow/candidate-recruiter-workflow.json)"] --> C["State & Permission Processor\n(scripts/run-workflow.ps1)"]
+    B --> C
+    C --> D["Working Output\n(output/working-output.csv & .json,\noutput/audit-summary.json)"]
+    S["Synthetic Edge & RBAC Tests\n(data/synthetic/*)"] --> E["Automated Test Suite\n(T01-T05)"]
+    W --> E
+    E --> F["Validation Evidence\n(validation/validation-results.csv,\nvalidation/test-evidence.log)"]
+    D --> G["Recruitment Portal UI\n(web/index.html via serve-localhost.ps1\nor start_local.py)"]
+    W --> G
+    F --> G
 ```
 
-This regenerates `output/working-output.csv`, `output/working-output.json`, `output/audit-summary.json`, `validation/validation-results.csv`, and `validation/test-evidence.log`.
-
-### Run Localhost Web Portal
-Start the interactive portal and live RBAC transition API on `http://localhost:8080/`:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\serve-localhost.ps1 -Port 8080
-```
+### Step-by-Step Transformation (Original → Output)
+1. **Original Inputs Preserved:** `data/original/practice-data.csv` and `data/original/mock-input.json` are kept 100% unmodified.
+2. **Pre-Change Assumptions Recorded:** Field distributions and assumptions are documented in [work/initial-assumptions.md](work/initial-assumptions.md) prior to processing.
+3. **No Silent Replacement:** Each record is validated against [schema/candidate-application.schema.json](schema/candidate-application.schema.json). Missing required fields stay empty and are flagged `INVALID`.
+4. **ISO Date Format Audit:** `data-dictionary.csv` specifies `ISO date/time` for `submitted_date`, while all 24 supplied records use placeholder labels (`Submitted Date 1`..`Submitted Date 5`). Values are preserved verbatim, `submitted_date_is_iso` is set to `false`, and each row is marked `VALID_WITH_DATE_FORMAT_WARNING`.
+5. **Dual State Mapping & Permission Enrichment:** Each row receives `candidate_state`, `recruiter_state`, `submitter_allowed_transitions`, and `reviewer_allowed_transitions` from [workflow/candidate-recruiter-workflow.json](workflow/candidate-recruiter-workflow.json).
+6. **Actionability Detection:** 7 non-closed practice records assigned to `reviewer_role = viewer` are flagged `requires_recruiter_assignment = true` because `viewer` has zero transition permissions.
 
 ---
 
-## 3. Candidate & Recruiter State Mapping & Permissions
-
-Each core input `status` maps simultaneously to a **Candidate Portal State** and a **Recruiter ATS State** (full diagram and rules in [workflow/WORKFLOW.md](workflow/WORKFLOW.md)):
+## 3. Candidate & Recruiter State Mapping & RBAC Summary
 
 | Input `status` | Candidate State | Recruiter State | Practice Count |
 | :--- | :--- | :--- | :--- |
@@ -65,43 +67,56 @@ Each core input `status` maps simultaneously to a **Candidate Portal State** and
 | `open` | `UNDER_ACTIVE_EVALUATION` | `ACTIVE_PIPELINE` | 9 |
 | `closed` | `APPLICATION_CLOSED` | `DECISION_ARCHIVED` | 5 |
 
-### Transition Permission Summary (`TR-01` – `TR-06`)
-- **`requester` (Candidate):** May submit (`null -> pending`) and withdraw (`pending -> closed`, `open -> closed`). Cannot self-approve (`pending -> open`).
-- **`agent` (Sourcer):** May submit (`null -> pending`) and withdraw before screening (`pending -> closed`). Cannot self-approve or close active evaluations.
-- **`recruiter` (Reviewer):** May advance (`pending -> open`), reject at triage (`pending -> closed`), place on hold (`open -> pending` with reason), and finalize (`open -> closed`).
-- **`owner` (Hiring Manager):** Full lifecycle control plus exceptional reopen (`closed -> open`) with a mandatory non-empty audit `reason`.
+- **`requester` (Candidate):** Submit (`null -> pending`) and withdraw (`pending -> closed`, `open -> closed`). Cannot self-approve (`pending -> open`).
+- **`agent` (Sourcer):** Submit (`null -> pending`) and withdraw before screening (`pending -> closed`).
+- **`recruiter` (Reviewer):** Advance (`pending -> open`), reject at triage (`pending -> closed`), hold (`open -> pending` with reason), and finalize (`open -> closed`).
+- **`owner` (Hiring Manager):** Full lifecycle control plus exceptional reopen (`closed -> open`) with a mandatory non-empty audit reason.
 - **`viewer` (Observer):** Strictly read-only — **0 state transitions permitted**.
 - **Prohibited globally:** `closed -> pending` is always denied.
 
 ---
 
-## 4. Original-to-Output Workflow & Changes Explained
+## 4. Tools & Reproducible Setup
 
-1. **Original Inputs Preserved:** `data/original/practice-data.csv` and `data/original/mock-input.json` are kept unmodified.
-2. **No Silent Replacement:** Every record is validated against [schema/candidate-application.schema.json](schema/candidate-application.schema.json). Missing fields remain blank and are flagged `INVALID`.
-3. **ISO Date Audit:** `data-dictionary.csv` defines `submitted_date` as `ISO date/time`, whereas all 24 supplied records use placeholder labels (`Submitted Date 1`..`Submitted Date 5`). Rather than fabricating timestamps, the processor preserves `submitted_date` verbatim, sets `submitted_date_is_iso = false`, and marks `VALID_WITH_DATE_FORMAT_WARNING`.
-4. **Actionability Detection:** 7 non-closed practice records are assigned `reviewer_role = viewer` and are flagged `requires_recruiter_assignment = true` because a `viewer` cannot progress them.
+### Regenerate Working Output & Validation Evidence (PowerShell 5.1+)
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-workflow.ps1
+```
+This regenerates `output/working-output.csv`, `output/working-output.json`, `output/audit-summary.json`, `validation/validation-results.csv`, and `validation/test-evidence.log`.
+
+### Run the Recruitment Portal Locally
+Option A — Windows PowerShell (no extra installs required):
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\serve-localhost.ps1 -Port 8080
+```
+Open `http://localhost:8080/`.
+
+Option B — Python launcher (on machines with Python installed):
+```powershell
+py start_local.py --check
+py start_local.py
+```
 
 ---
 
-## 5. Assumptions & Limitations
+## 5. Validation Evidence (`T01`–`T05`)
 
-- **Assumptions:** Practice role labels (`requester`, `agent`, `owner`, `recruiter`, `viewer`) map to simulated portal personas as documented in [work/initial-assumptions.md](work/initial-assumptions.md); `application_id` is always preserved as text.
+All 5 automated test cases executed via `scripts/run-workflow.ps1` passed (**5 / 5 PASS**). Full raw output is stored in [validation/validation-results.csv](validation/validation-results.csv) and [validation/test-evidence.log](validation/test-evidence.log).
+
+| Test ID | Test Case | Expected Result | Observed Result | Status | Evidence |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `T01` | Normal input | `SYNTH-0001` passes with `VALID` + ISO date true + mapped states; 24 practice records have 0 `INVALID` rows. | `SYNTH-0001` status=`VALID`, `candidate_state=SUBMITTED_AWAITING_SCREENING`, `recruiter_state=INTAKE_TRIAGE`; practice-data total=24, invalid=0, date_warning=24. | **PASS** | [working-output.csv](output/working-output.csv), [audit-summary.json](output/audit-summary.json), [test-evidence.log](validation/test-evidence.log) |
+| `T02` | Missing or empty input | Missing `role` (`SYNTH-0002`) and missing `submitted_date` (`SYNTH-0003`) flagged `INVALID` without silent replacement; empty dataset returns 0 records. | `SYNTH-0002` status=`INVALID` (`role=''`, `Missing required field: role`); `SYNTH-0003` status=`INVALID` (`submitted_date=''`, `Missing required field: submitted_date`); empty batch count=0. | **PASS** | [synthetic-edge-cases.csv](data/synthetic/synthetic-edge-cases.csv), [test-evidence.log](validation/test-evidence.log) |
+| `T03` | Constraint violation | Invalid `status` (`archived`), invalid `reviewer_role` (`admin`), and invalid `application_id` (`bad-id`) all rejected as `INVALID`. | `SYNTH-0004=INVALID`, `SYNTH-0005=INVALID`, `bad-id=INVALID` with exact rule violation notes. | **PASS** | [synthetic-edge-cases.csv](data/synthetic/synthetic-edge-cases.csv), [test-evidence.log](validation/test-evidence.log) |
+| `T04` | Role transition permissions (RBAC) | `recruiter` `pending->open` allowed (`true`); `viewer` `pending->open` denied (`false`); `requester` `pending->open` denied (`false`). | `TR-TEST-01` allowed=`True` (`TR-02`); `TR-TEST-02` allowed=`False` (`viewer` read-only); `TR-TEST-03` allowed=`False` (`requester` denied). | **PASS** | [synthetic-transition-tests.json](data/synthetic/synthetic-transition-tests.json), [test-evidence.log](validation/test-evidence.log) |
+| `T05` | Prohibited state transition & audit guard | `closed->pending` denied (`false`); `owner` `closed->open` without reason denied (`false`); `owner` `closed->open` with reason allowed (`true`). | `TR-TEST-04` allowed=`False` (prohibited `closed -> pending`); `TR-TEST-05` allowed=`False` (missing audit reason); `TR-TEST-06` allowed=`True` (`TR-06` permitted for `owner`). | **PASS** | [synthetic-transition-tests.json](data/synthetic/synthetic-transition-tests.json), [test-evidence.log](validation/test-evidence.log) |
+
+---
+
+## 6. Assumptions & Limitations
+
+- **Assumptions:** Practice role labels map to simulated portal personas as recorded in [work/initial-assumptions.md](work/initial-assumptions.md); `application_id` is always preserved as text.
 - **Limitations:**
-  - Supplied practice dates are non-ISO placeholders (`Submitted Date 1`..`5`), preventing chronological SLA sorting until real ISO-8601 timestamps are provided.
-  - Because this is a design/workflow assignment without a live database, transitions are validated statelessly by the PowerShell engine rather than persisted to an RDBMS.
-  - The validation script targets Windows PowerShell 5.1+ (cross-platform execution requires PowerShell 7 `pwsh`).
-
----
-
-## 6. Validation Results (`T01`–`T05`)
-
-All 5 validation cases executed via `scripts/run-workflow.ps1` passed (full details in [validation/validation-results.csv](validation/validation-results.csv) and [validation/test-evidence.log](validation/test-evidence.log)):
-
-| Test ID | Test Case | Result | Evidence |
-| :--- | :--- | :--- | :--- |
-| `T01` | Normal input (`SYNTH-0001` + 24 practice rows) | **PASS** | `output/working-output.csv`, `output/audit-summary.json` |
-| `T02` | Missing or empty input (`SYNTH-0002`, `SYNTH-0003`, empty batch) | **PASS** | `data/synthetic/synthetic-edge-cases.csv`, `validation/test-evidence.log` |
-| `T03` | Constraint violation (invalid status, reviewer_role, ID format) | **PASS** | `data/synthetic/synthetic-edge-cases.csv`, `validation/test-evidence.log` |
-| `T04` | Role transition permissions (`recruiter` allow vs `viewer`/`requester` deny) | **PASS** | `data/synthetic/synthetic-transition-tests.json`, `validation/test-evidence.log` |
-| `T05` | Prohibited `closed -> pending` & `owner` reopen audit-reason guard | **PASS** | `data/synthetic/synthetic-transition-tests.json`, `validation/test-evidence.log` |
+  - Supplied `submitted_date` values are non-ISO placeholders (`Submitted Date 1`..`5`), preventing chronological SLA sorting until real ISO-8601 timestamps are provided.
+  - Because this is a simulated workflow project without a live database, transitions are validated statelessly via the local API / PowerShell engine rather than persisted to an RDBMS.
+  - `scripts/run-workflow.ps1` and `scripts/serve-localhost.ps1` target Windows PowerShell 5.1+; `start_local.py` provides a Python alternative when Python is installed.
