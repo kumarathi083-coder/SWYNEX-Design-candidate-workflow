@@ -6,33 +6,29 @@
   <title>Recruitment Portal</title>
   <style>
     :root {
-      --bg: #070b14;
-      --bg-elev: rgba(17, 25, 44, 0.78);
-      --surface: rgba(22, 33, 56, 0.82);
-      --surface-solid: #151f36;
-      --surface-2: rgba(36, 51, 84, 0.65);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(56, 189, 248, 0.4);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --cyan: #38bdf8;
-      --indigo: #818cf8;
-      --emerald: #34d399;
-      --amber: #fbbf24;
-      --rose: #fb7185;
-      --shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
+      --bg: #f4f7fc;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e6ecf5;
+      --text: #1e293b;
+      --muted: #64748b;
+      --purple: #6c5ce7;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --blue: #0ea5e9;
+      --blue-soft: rgba(14, 165, 233, 0.12);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.045);
     }
-    body.light {
-      --bg: #f1f5f9;
-      --bg-elev: rgba(255, 255, 255, 0.88);
-      --surface: rgba(255, 255, 255, 0.92);
-      --surface-solid: #ffffff;
-      --surface-2: rgba(226, 232, 240, 0.75);
-      --border: rgba(15, 23, 42, 0.1);
-      --border-strong: rgba(2, 132, 199, 0.45);
-      --text: #0f172a;
-      --muted: #475569;
-      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    body.dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-soft: #1a2642;
+      --border: #253354;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --shadow: 0 12px 30px rgba(2, 6, 23, 0.45);
     }
     * { box-sizing: border-box; }
     body {
@@ -40,547 +36,719 @@
       font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
       min-height: 100vh;
-      overflow-x: hidden;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .aurora {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(60% 45% at 12% 8%, rgba(56, 189, 248, 0.16), transparent 65%),
-        radial-gradient(50% 45% at 88% 14%, rgba(129, 140, 248, 0.16), transparent 65%),
-        radial-gradient(45% 40% at 50% 92%, rgba(52, 211, 153, 0.10), transparent 65%);
-    }
-    header {
+    .app-shell { display: flex; min-height: 100vh; }
+
+    /* Origin-Aware Left Sidebar */
+    .sidebar {
+      width: 248px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
       position: sticky;
       top: 0;
-      z-index: 30;
-      backdrop-filter: blur(16px);
-      background: var(--bg-elev);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 28px;
+      height: 100vh;
+      overflow-y: auto;
+      transition: width 0.2s ease, transform 0.2s ease;
+      z-index: 40;
+    }
+    .sidebar.collapsed { width: 72px; }
+    .sidebar.collapsed .hide-collapsed { display: none; }
+
+    .sidebar-brand {
+      height: 62px;
+      padding: 0 18px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 11px;
+      border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .logo {
-      width: 38px; height: 38px; border-radius: 11px;
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, #2563eb, #6c5ce7);
       display: grid; place-items: center;
-      font-weight: 800; color: #fff; font-size: 1rem;
-      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+      color: #fff; font-weight: 800; font-size: 0.9rem;
     }
-    .brand h1 { margin: 0; font-size: 1.12rem; font-weight: 700; letter-spacing: -0.01em; }
-    .subtitle { color: var(--muted); font-size: 0.78rem; }
-    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .brand-name { font-weight: 800; font-size: 0.98rem; white-space: nowrap; }
 
-    .pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 999px;
-      font-size: 0.74rem; font-weight: 600;
+    .origin-card {
+      margin: 14px 12px 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--surface-soft);
       border: 1px solid var(--border);
-      background: var(--surface-2);
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
-    .pill.ok { color: #34d399; border-color: rgba(52,211,153,0.35); background: rgba(52,211,153,0.1); }
-    .pill.warn { color: #fbbf24; border-color: rgba(251,191,36,0.35); background: rgba(251,191,36,0.1); }
-    .pill.bad { color: #fb7185; border-color: rgba(251,113,133,0.35); background: rgba(251,113,133,0.1); }
-    .pill.info { color: #38bdf8; border-color: rgba(56,189,248,0.35); background: rgba(56,189,248,0.1); }
-    body.light .pill.ok { color: #047857; }
-    body.light .pill.warn { color: #b45309; }
-    body.light .pill.bad { color: #be123c; }
-    body.light .pill.info { color: #0369a1; }
+    .origin-row { display: flex; align-items: center; gap: 10px; }
+    .avatar-circle {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #0ea5e9, #6c5ce7);
+      color: #fff; font-weight: 700; font-size: 0.82rem;
+      display: grid; place-items: center;
+    }
+    .origin-select {
+      width: 100%; margin-top: 9px; padding: 7px 9px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .origin-scope-pill {
+      margin-top: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.71rem; font-weight: 700;
+      padding: 4px 8px; border-radius: 8px;
+      background: var(--blue-soft); color: var(--blue);
+    }
+    .origin-scope-pill.readonly { background: rgba(239,68,68,0.1); color: var(--red); }
 
-    main { max-width: 1380px; margin: 0 auto; padding: 22px 24px 48px; display: grid; gap: 20px; }
+    .nav-section { padding: 10px 12px 4px; }
+    .nav-label {
+      font-size: 0.67rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); padding: 0 10px 6px;
+    }
+    .nav-item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 11px; margin-bottom: 4px; border-radius: 10px; border: none;
+      background: transparent; color: var(--muted); font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; text-align: left; transition: all 0.14s ease;
+    }
+    .nav-item:hover { background: var(--surface-soft); color: var(--text); }
+    .nav-item.active { background: var(--blue-soft); color: var(--blue); box-shadow: inset 3px 0 0 var(--blue); }
+    .nav-item.locked { opacity: 0.65; }
+    .nav-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .nav-badge {
+      font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: var(--surface-soft); color: var(--muted); border: 1px solid var(--border);
+    }
+    .nav-badge.warn { background: rgba(245,158,11,0.12); color: var(--amber); border-color: rgba(245,158,11,0.3); }
+    .nav-badge.lock { background: rgba(239,68,68,0.1); color: var(--red); border-color: rgba(239,68,68,0.25); }
+
+    /* Main Content */
+    .main-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      height: 62px; background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      position: sticky; top: 0; z-index: 30;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .topbar-title { margin: 0; font-size: 1.12rem; font-weight: 800; }
+    .origin-crumb {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted);
+      background: var(--surface-soft); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px;
+    }
+    .origin-crumb button { border: none; background: transparent; color: var(--blue); font-weight: 700; cursor: pointer; padding: 0; font-size: 0.75rem; }
+    .top-btn {
+      height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-soft); color: var(--text); font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .top-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-blue {
+      background: var(--blue); color: #fff; border: none; border-radius: 8px;
+      padding: 7px 13px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-blue:hover { filter: brightness(1.07); }
+
+    .content { padding: 22px 24px 36px; max-width: 1420px; width: 100%; margin: 0 auto; }
+    .view-panel { display: none; gap: 20px; }
+    .view-panel.active { display: grid; }
 
     .card {
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow);
     }
-    .card-head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-      margin-bottom: 14px;
-    }
-    .card-title { margin: 0; font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .card-sub { font-size: 0.8rem; color: var(--muted); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .card-title { margin: 0; font-size: 0.98rem; font-weight: 700; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; }
-    .kpi-card {
-      position: relative; overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px 17px;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-    .kpi-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-    .kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
-    .kpi-value { font-size: 1.9rem; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
-    .kpi-foot { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    /* Overview Grid */
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 820px) { .kpi-row { grid-template-columns: 1fr; } }
+    .kpi-card { display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: border-color 0.15s ease; }
+    .kpi-card:hover { border-color: var(--blue); }
+    .kpi-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .kpi-num { font-size: 1.7rem; font-weight: 800; margin-top: 4px; }
+    .ring-wrap { width: 66px; height: 66px; position: relative; flex-shrink: 0; }
+    .ring-wrap svg { width: 66px; height: 66px; transform: rotate(-90deg); }
+    .ring-center { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; }
 
+    .overview-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
+    @media (max-width: 980px) { .overview-grid { grid-template-columns: 1fr; } }
+
+    .stacked-bar { height: 10px; border-radius: 999px; overflow: hidden; display: flex; background: var(--surface-soft); margin: 10px 0 14px; }
+    .list-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.83rem; }
+    .list-row:last-child { border-bottom: none; }
+    .pct-pill { padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
+
+    /* Workflow Studio */
     .studio-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; }
     @media (max-width: 1020px) { .studio-grid { grid-template-columns: 1fr; } }
-
     .controls-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    label { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px; }
+    label { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px; }
     select, input[type="text"] {
-      width: 100%; padding: 9px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      font-size: 0.86rem; outline: none; transition: border-color 0.15s ease;
+      width: 100%; padding: 8px 11px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--text); font-size: 0.84rem;
     }
-    select:focus, input[type="text"]:focus { border-color: var(--cyan); }
 
-    button {
-      cursor: pointer;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text);
-      background: var(--surface-2);
-      transition: all 0.15s ease;
-      display: inline-flex; align-items: center; gap: 6px;
-    }
-    button:hover { border-color: var(--cyan); transform: translateY(-1px); }
-    button.primary { background: linear-gradient(135deg, #0284c7, #4f46e5); border-color: rgba(56,189,248,0.5); color: #fff; }
-    button.ghost { background: transparent; }
-    button.active-tab { background: rgba(56,189,248,0.16); border-color: var(--cyan); color: var(--cyan); }
-
-    /* Interactive SVG State Machine */
-    .svg-stage {
-      background: radial-gradient(circle at 50% 40%, rgba(56,189,248,0.06), rgba(2,6,23,0.4));
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
-      margin-bottom: 14px;
-    }
-    body.light .svg-stage { background: linear-gradient(180deg, #f8fafc, #e2e8f0); }
-    svg { width: 100%; height: auto; display: block; }
-    .node-group { cursor: pointer; transition: transform 0.2s ease; }
-    .node-rect { stroke-width: 2; transition: all 0.25s ease; }
-    .node-active { filter: drop-shadow(0 0 14px rgba(56,189,248,0.55)); }
-    .edge-path { fill: none; stroke-width: 2.2; transition: all 0.25s ease; }
-    .edge-allowed { stroke: #34d399; stroke-dasharray: 6 4; animation: flowDash 1.2s linear infinite; }
-    .edge-denied { stroke: rgba(148,163,184,0.28); }
-    .edge-prohibited { stroke: rgba(251,113,133,0.45); stroke-dasharray: 3 4; }
+    .svg-stage { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 10px; margin-bottom: 14px; }
+    .node-group { cursor: pointer; }
+    .node-active { filter: drop-shadow(0 0 10px rgba(14,165,233,0.42)); }
+    .edge-path { fill: none; stroke-width: 2.2; }
+    .edge-allowed { stroke: #10b981; stroke-dasharray: 6 4; animation: flowDash 1.2s linear infinite; }
+    .edge-denied { stroke: #cbd5e1; }
+    body.dark .edge-denied { stroke: #475569; }
+    .edge-prohibited { stroke: rgba(239,68,68,0.55); stroke-dasharray: 3 4; }
     @keyframes flowDash { to { stroke-dashoffset: -20; } }
 
-    /* Dual Portal Lens */
     .dual-lens { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-    @media (max-width: 640px) { .dual-lens { grid-template-columns: 1fr; } }
-    .lens-box {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      background: rgba(15, 23, 42, 0.45);
-    }
-    body.light .lens-box { background: rgba(241, 245, 249, 0.85); }
-    .lens-tag { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); }
-    .lens-title { font-size: 0.92rem; font-weight: 700; margin: 4px 0; word-break: break-word; }
-    .step-track { display: flex; gap: 6px; margin-top: 8px; }
-    .step-seg {
-      flex: 1; height: 6px; border-radius: 999px; background: rgba(148,163,184,0.2);
-      transition: background 0.3s ease;
-    }
-    .step-seg.on { background: linear-gradient(90deg, #38bdf8, #34d399); }
+    .lens-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .result-banner { padding: 11px 14px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-soft); font-size: 0.84rem; }
+    .result-banner.allowed { border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.09); }
+    .result-banner.denied { border-color: rgba(239,68,68,0.5); background: rgba(239,68,68,0.09); }
 
-    .result-banner {
-      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.45); font-size: 0.85rem;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    body.light .result-banner { background: #f8fafc; }
-    .result-banner.allowed { border-color: rgba(52,211,153,0.55); background: rgba(52,211,153,0.1); }
-    .result-banner.denied { border-color: rgba(251,113,133,0.55); background: rgba(251,113,133,0.1); }
-
-    /* Kanban Swimlanes */
+    /* Kanban & Tables */
     .kanban-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     @media (max-width: 900px) { .kanban-grid { grid-template-columns: 1fr; } }
-    .lane {
-      background: rgba(15, 23, 42, 0.36);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      min-height: 240px;
-    }
-    body.light .lane { background: rgba(241, 245, 249, 0.75); }
-    .lane-head {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border);
-      font-weight: 700; font-size: 0.88rem;
-    }
-    .lane-list { display: grid; gap: 9px; max-height: 390px; overflow-y: auto; padding-right: 3px; }
-    .app-card {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 12px;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-    .app-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
-    .app-card.selected { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(56,189,248,0.22); }
-    .app-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; font-size: 0.84rem; }
-    .app-card-meta { font-size: 0.75rem; color: var(--muted); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .lane { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .lane-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; font-size: 0.86rem; }
+    .lane-list { display: grid; gap: 8px; max-height: 440px; overflow-y: auto; }
+    .app-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+    .app-card:hover { border-color: var(--blue); }
+    .app-card.selected { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(14,165,233,0.18); }
 
-    /* Tables */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { color: var(--muted); font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
-    tr:hover td { background: rgba(56,189,248,0.04); }
-    tr.selected td { background: rgba(56,189,248,0.1); }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    tr:hover td { background: var(--surface-soft); }
 
-    .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .filters input, .filters select { width: auto; min-width: 145px; }
-
-    .audit-log {
-      max-height: 220px; overflow-y: auto;
-      font-family: ui-monospace, Consolas, monospace; font-size: 0.76rem;
-      background: rgba(2, 6, 23, 0.5); border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+    .pill {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; border: 1px solid var(--border); background: var(--surface-soft); color: var(--muted);
     }
-    body.light .audit-log { background: #f8fafc; }
-    .audit-item { padding: 5px 0; border-bottom: 1px dashed var(--border); }
+    .pill.ok { color: var(--green); border-color: rgba(16,185,129,0.35); background: rgba(16,185,129,0.1); }
+    .pill.warn { color: var(--amber); border-color: rgba(245,158,11,0.35); background: rgba(245,158,11,0.1); }
+    .pill.bad { color: var(--red); border-color: rgba(239,68,68,0.35); background: rgba(239,68,68,0.1); }
+    .pill.info { color: var(--blue); border-color: rgba(14,165,233,0.35); background: var(--blue-soft); }
+
+    .audit-log { max-height: 210px; overflow-y: auto; font-family: ui-monospace, Consolas, monospace; font-size: 0.76rem; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .audit-item { padding: 4px 0; border-bottom: 1px dashed var(--border); }
     .audit-item:last-child { border-bottom: none; }
+    code { background: var(--surface-soft); border: 1px solid var(--border); padding: 1px 5px; border-radius: 5px; font-size: 0.82em; }
 
-    .rbac-cell-ok { color: #34d399; font-weight: 700; }
-    .rbac-cell-warn { color: #fbbf24; font-weight: 700; }
-    .rbac-cell-no { color: var(--muted); opacity: 0.6; }
-    body.light .rbac-cell-ok { color: #047857; }
-    body.light .rbac-cell-warn { color: #b45309; }
-
-    .toast-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 60; display: grid; gap: 8px; }
-    .toast {
-      padding: 11px 16px; border-radius: 12px; font-size: 0.83rem; font-weight: 600;
-      backdrop-filter: blur(12px); border: 1px solid var(--border);
-      background: var(--surface-solid); box-shadow: var(--shadow);
-      animation: slideIn 0.2s ease;
+    @media (max-width: 820px) {
+      .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
+      .sidebar.open-mobile { transform: translateX(0); }
     }
-    .toast.ok { border-color: rgba(52,211,153,0.6); }
-    .toast.bad { border-color: rgba(251,113,133,0.6); }
-    @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    code { background: rgba(148,163,184,0.16); padding: 2px 6px; border-radius: 5px; font-size: 0.82em; }
   </style>
 </head>
 <body>
-  <div class="aurora"></div>
-  <header>
-    <div class="brand">
-      <div class="logo">RP</div>
-      <h1>Recruitment Portal</h1>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">RP</div>
+        <div class="brand-name hide-collapsed">Recruitment Portal</div>
+      </div>
+
+      <div class="origin-card hide-collapsed">
+        <div class="origin-row">
+          <div class="avatar-circle" id="originAvatar">RC</div>
+          <div style="min-width:0;">
+            <div style="font-size:0.84rem; font-weight:700;" id="originPersonaName">Recruiter</div>
+            <div style="font-size:0.72rem; color:var(--muted);" id="originPersonaRole">Active Origin · Reviewer</div>
+          </div>
+        </div>
+        <select class="origin-select" id="originRoleSelect" aria-label="Active Origin Role">
+          <option value="recruiter">Origin: recruiter (Reviewer)</option>
+          <option value="owner">Origin: owner (Hiring Manager)</option>
+          <option value="requester">Origin: requester (Candidate)</option>
+          <option value="agent">Origin: agent (Sourcer)</option>
+          <option value="viewer">Origin: viewer (Read-Only)</option>
+        </select>
+        <div class="origin-scope-pill" id="originScopePill">
+          <span id="originScopeText">4 Transitions Allowed</span>
+          <span>RBAC</span>
+        </div>
+      </div>
+
+      <div id="originAwareMenu"></div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="top-btn" onclick="toggleSidebar()" title="Toggle Menu">&#9776;</button>
+          <h1 class="topbar-title">Recruitment Portal</h1>
+          <div class="origin-crumb" id="originCrumb"></div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="top-btn" id="themeBtn" onclick="toggleTheme()">Dark Mode</button>
+          <button class="btn-blue" onclick="navigateTo('studio')">Workflow &amp; RBAC</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- 1. OVERVIEW -->
+        <section id="view-overview" class="view-panel active">
+          <div class="kpi-row" id="kpiRow"></div>
+
+          <div class="overview-grid">
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">Pipeline Volume by Submitted Date</h2>
+                <button class="btn-blue" onclick="navigateTo('applications', 'all')">View List</button>
+              </div>
+              <div style="display:flex; gap:16px; font-size:0.76rem; color:var(--muted); margin-bottom:8px; font-weight:600;">
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--purple);margin-right:5px;"></span>Total</span>
+                <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--green);margin-right:5px;"></span>Open / Actionable</span>
+              </div>
+              <div id="barChartWrap"></div>
+              <div style="margin-top:12px; font-size:0.76rem; font-weight:700; color:var(--muted); border-bottom:1px solid var(--border); padding-bottom:6px; display:flex; justify-content:space-between;">
+                <span>Role Distribution</span><span>Records</span>
+              </div>
+              <div id="roleBreakdownList"></div>
+            </div>
+
+            <div style="display:grid; gap:20px;">
+              <div class="card">
+                <div class="card-head" style="margin-bottom:6px;">
+                  <h2 class="card-title">Status &amp; Actionability Breakdown</h2>
+                </div>
+                <div class="stacked-bar" id="stackedBar"></div>
+                <div id="statusBreakdownRows"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h2 class="card-title">Candidate &harr; Recruiter State Map</h2>
+                </div>
+                <div id="stateMapSummary"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. WORKFLOW & RBAC -->
+        <section id="view-studio" class="view-panel">
+          <div class="studio-grid">
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">State Machine &amp; Transition Verifier</h2>
+              </div>
+              <div class="controls-row">
+                <div>
+                  <label for="appSelect">Application</label>
+                  <select id="appSelect"></select>
+                </div>
+                <div>
+                  <label for="actorSelect">Acting Origin Role</label>
+                  <select id="actorSelect">
+                    <option value="recruiter">recruiter (Reviewer)</option>
+                    <option value="owner">owner (Hiring Manager)</option>
+                    <option value="requester">requester (Candidate)</option>
+                    <option value="agent">agent (Sourcer)</option>
+                    <option value="viewer">viewer (Read-Only)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="reasonInput">Audit Reason (Hold / Reopen)</label>
+                  <input type="text" id="reasonInput" placeholder="Required for hold or reopen" />
+                </div>
+              </div>
+
+              <div class="svg-stage">
+                <svg viewBox="0 0 760 225" style="width:100%; height:auto; display:block;">
+                  <defs>
+                    <marker id="arrow-allow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" /></marker>
+                    <marker id="arrow-deny" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" /></marker>
+                    <marker id="arrow-prohibit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" /></marker>
+                  </defs>
+                  <path id="edge-pending-open" d="M 215 88 Q 295 45 375 88" class="edge-path" />
+                  <path id="edge-open-pending" d="M 375 128 Q 295 168 215 128" class="edge-path" />
+                  <path id="edge-open-closed" d="M 555 88 Q 585 60 615 88" class="edge-path" />
+                  <path id="edge-closed-open" d="M 615 128 Q 585 165 555 128" class="edge-path" />
+                  <path id="edge-pending-closed" d="M 125 148 Q 395 220 677 148" class="edge-path" />
+                  <path id="edge-closed-pending" d="M 677 62 Q 395 2 125 62" class="edge-path edge-prohibited" marker-end="url(#arrow-prohibit)" />
+
+                  <text x="295" y="54" text-anchor="middle" font-size="10" fill="var(--muted)">TR-02: pending &rarr; open</text>
+                  <text x="295" y="164" text-anchor="middle" font-size="10" fill="var(--muted)">TR-04: open &rarr; pending</text>
+                  <text x="585" y="58" text-anchor="middle" font-size="10" fill="var(--muted)">TR-05</text>
+                  <text x="585" y="164" text-anchor="middle" font-size="10" fill="var(--muted)">TR-06 (owner)</text>
+                  <text x="395" y="198" text-anchor="middle" font-size="10" fill="var(--muted)">TR-03: pending &rarr; closed</text>
+                  <text x="395" y="18" text-anchor="middle" font-size="10" fill="#ef4444">Prohibited: closed &rarr; pending</text>
+
+                  <g class="node-group" id="node-pending" onclick="attemptTransition('pending')">
+                    <rect x="35" y="68" width="180" height="78" rx="14" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="2" />
+                    <text x="125" y="93" text-anchor="middle" font-size="14" font-weight="800" fill="#d97706">PENDING</text>
+                    <text x="125" y="112" text-anchor="middle" font-size="10" fill="var(--text)">Candidate: Awaiting Screen</text>
+                    <text x="125" y="128" text-anchor="middle" font-size="10" fill="var(--muted)">Recruiter: Intake Triage</text>
+                  </g>
+                  <g class="node-group" id="node-open" onclick="attemptTransition('open')">
+                    <rect x="375" y="68" width="180" height="78" rx="14" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="2" />
+                    <text x="465" y="93" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">OPEN</text>
+                    <text x="465" y="112" text-anchor="middle" font-size="10" fill="var(--text)">Candidate: Under Evaluation</text>
+                    <text x="465" y="128" text-anchor="middle" font-size="10" fill="var(--muted)">Recruiter: Active Pipeline</text>
+                  </g>
+                  <g class="node-group" id="node-closed" onclick="attemptTransition('closed')">
+                    <rect x="615" y="68" width="125" height="78" rx="14" fill="rgba(14,165,233,0.14)" stroke="#0ea5e9" stroke-width="2" />
+                    <text x="677" y="93" text-anchor="middle" font-size="14" font-weight="800" fill="#0284c7">CLOSED</text>
+                    <text x="677" y="112" text-anchor="middle" font-size="10" fill="var(--text)">App Closed</text>
+                    <text x="677" y="128" text-anchor="middle" font-size="10" fill="var(--muted)">Archived</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="dual-lens" id="dualLens"></div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                <button class="btn-blue" style="background:var(--amber);" onclick="attemptTransition('pending')">Move &rarr; pending</button>
+                <button class="btn-blue" style="background:var(--green);" onclick="attemptTransition('open')">Move &rarr; open</button>
+                <button class="btn-blue" onclick="attemptTransition('closed')">Move &rarr; closed</button>
+              </div>
+              <div class="result-banner" id="transitionResult">Select an application and click a target state to test RBAC permissions.</div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">RBAC Transition Matrix &amp; Log</h2>
+              </div>
+              <div class="table-wrap" style="margin-bottom:16px;">
+                <table>
+                  <thead><tr><th>Transition</th><th>req</th><th>agt</th><th>own</th><th>rec</th><th>view</th></tr></thead>
+                  <tbody id="rbacHeatmapBody"></tbody>
+                </table>
+              </div>
+              <div style="font-size:0.76rem; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:6px;">Session Transition Log</div>
+              <div class="audit-log" id="auditLog">No transitions tested yet.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. APPLICATIONS -->
+        <section id="view-applications" class="view-panel">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Applications (24 Practice Records)</h2>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <button class="top-btn" onclick="setExplorerMode('kanban')">Kanban</button>
+                <button class="top-btn" onclick="setExplorerMode('table')">Table</button>
+                <input type="text" id="searchBox" placeholder="Search ID..." style="width:140px;" oninput="renderExplorer()" />
+                <select id="statusFilter" style="width:130px;" onchange="renderExplorer()">
+                  <option value="">All Status</option>
+                  <option value="pending">pending</option>
+                  <option value="open">open</option>
+                  <option value="closed">closed</option>
+                </select>
+                <select id="reviewerFilter" style="width:145px;" onchange="renderExplorer()">
+                  <option value="">All Reviewers</option>
+                  <option value="recruiter">recruiter</option>
+                  <option value="viewer">viewer (locked)</option>
+                </select>
+              </div>
+            </div>
+            <div id="explorerContainer"></div>
+          </div>
+        </section>
+
+        <!-- 4. VALIDATION -->
+        <section id="view-validation" class="view-panel">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Validation Evidence (T01&ndash;T05)</h2>
+              <span class="pill ok" id="valSummaryPill">5 / 5 Passing</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>ID</th><th>Test Case</th><th>Expected</th><th>Observed</th><th>Status</th></tr></thead>
+                <tbody id="validationBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
-    <div class="header-actions">
-      <button onclick="toggleTheme()" id="themeBtn">Light Mode</button>
-    </div>
-  </header>
-
-  <main>
-    <section class="kpi-grid" id="kpiGrid"></section>
-
-    <section class="studio-grid">
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h2 class="card-title">Interactive State Machine &amp; Transition Studio</h2>
-            <div class="card-sub">Click any glowing green state node or use the action buttons to test RBAC permissions live</div>
-          </div>
-          <button class="ghost" onclick="resetSession()">Reset Data</button>
-        </div>
-
-        <div class="controls-row">
-          <div>
-            <label for="appSelect">Selected Application</label>
-            <select id="appSelect"></select>
-          </div>
-          <div>
-            <label for="actorSelect">Acting Role (RBAC Persona)</label>
-            <select id="actorSelect">
-              <option value="recruiter">recruiter (Reviewer)</option>
-              <option value="owner">owner (Hiring Manager)</option>
-              <option value="requester">requester (Candidate)</option>
-              <option value="agent">agent (Sourcer)</option>
-              <option value="viewer">viewer (Read-Only)</option>
-            </select>
-          </div>
-          <div>
-            <label for="reasonInput">Audit Reason (for Hold / Reopen)</label>
-            <input type="text" id="reasonInput" placeholder="e.g. Candidate requested review" />
-          </div>
-        </div>
-
-        <div class="svg-stage">
-          <svg viewBox="0 0 760 225" aria-label="Candidate and Recruiter State Diagram">
-            <defs>
-              <marker id="arrow-allow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
-              </marker>
-              <marker id="arrow-deny" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
-              </marker>
-              <marker id="arrow-prohibit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185" />
-              </marker>
-            </defs>
-
-            <!-- Edges -->
-            <path id="edge-pending-open" d="M 215 88 Q 295 45 375 88" class="edge-path" />
-            <path id="edge-open-pending" d="M 375 128 Q 295 168 215 128" class="edge-path" />
-            <path id="edge-open-closed" d="M 555 88 Q 585 60 615 88" class="edge-path" />
-            <path id="edge-closed-open" d="M 615 128 Q 585 165 555 128" class="edge-path" />
-            <path id="edge-pending-closed" d="M 125 148 Q 395 220 677 148" class="edge-path" />
-            <path id="edge-closed-pending" d="M 677 62 Q 395 2 125 62" class="edge-path edge-prohibited" marker-end="url(#arrow-prohibit)" />
-
-            <text x="295" y="54" text-anchor="middle" font-size="10" fill="#94a3b8">TR-02: pending &rarr; open</text>
-            <text x="295" y="164" text-anchor="middle" font-size="10" fill="#94a3b8">TR-04: open &rarr; pending (reason)</text>
-            <text x="585" y="58" text-anchor="middle" font-size="10" fill="#94a3b8">TR-05</text>
-            <text x="585" y="164" text-anchor="middle" font-size="10" fill="#94a3b8">TR-06 (owner)</text>
-            <text x="395" y="198" text-anchor="middle" font-size="10" fill="#94a3b8">TR-03: pending &rarr; closed (withdraw / reject)</text>
-            <text x="395" y="18" text-anchor="middle" font-size="10" fill="#fb7185">Prohibited: closed &rarr; pending</text>
-
-            <!-- Nodes -->
-            <g class="node-group" id="node-pending" onclick="attemptTransition('pending')">
-              <rect x="35" y="68" width="180" height="78" rx="14" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" class="node-rect" />
-              <text x="125" y="93" text-anchor="middle" font-size="14" font-weight="800" fill="#fbbf24">PENDING</text>
-              <text x="125" y="112" text-anchor="middle" font-size="10" fill="#cbd5e1">Candidate: Awaiting Screen</text>
-              <text x="125" y="128" text-anchor="middle" font-size="10" fill="#94a3b8">Recruiter: Intake Triage</text>
-            </g>
-
-            <g class="node-group" id="node-open" onclick="attemptTransition('open')">
-              <rect x="375" y="68" width="180" height="78" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" class="node-rect" />
-              <text x="465" y="93" text-anchor="middle" font-size="14" font-weight="800" fill="#34d399">OPEN</text>
-              <text x="465" y="112" text-anchor="middle" font-size="10" fill="#cbd5e1">Candidate: Under Evaluation</text>
-              <text x="465" y="128" text-anchor="middle" font-size="10" fill="#94a3b8">Recruiter: Active Pipeline</text>
-            </g>
-
-            <g class="node-group" id="node-closed-vis" onclick="attemptTransition('closed')">
-              <rect x="615" y="68" width="125" height="78" rx="14" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" class="node-rect" />
-              <text x="677" y="93" text-anchor="middle" font-size="14" font-weight="800" fill="#38bdf8">CLOSED</text>
-              <text x="677" y="112" text-anchor="middle" font-size="10" fill="#cbd5e1">App Closed</text>
-              <text x="677" y="128" text-anchor="middle" font-size="10" fill="#94a3b8">Archived</text>
-            </g>
-          </svg>
-        </div>
-
-        <div class="dual-lens" id="dualLens"></div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-          <button class="primary" onclick="attemptTransition('pending')">Move &rarr; pending</button>
-          <button class="primary" onclick="attemptTransition('open')">Move &rarr; open</button>
-          <button class="primary" onclick="attemptTransition('closed')">Move &rarr; closed</button>
-        </div>
-
-        <div class="result-banner" id="transitionResult">
-          <span>Select an application &amp; actor role above, then click a state node or button to evaluate live RBAC rules.</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h2 class="card-title">Live Audit Trail &amp; RBAC Matrix</h2>
-            <div class="card-sub">Real-time HTTP 200 / 403 transition decisions</div>
-          </div>
-          <button class="ghost" onclick="exportAuditLog()">Export Log</button>
-        </div>
-
-        <div class="audit-log" id="auditLog">No transitions executed yet in this session.</div>
-
-        <h3 style="margin:16px 0 8px; font-size:0.86rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted);">Role Permission Heatmap</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Transition</th>
-                <th>req</th>
-                <th>agt</th>
-                <th>own</th>
-                <th>rec</th>
-                <th>view</th>
-              </tr>
-            </thead>
-            <tbody id="rbacHeatmapBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <div>
-          <h2 class="card-title">Applications Explorer (24 Practice Records)</h2>
-          <div class="card-sub">Switch between Kanban Swimlanes and Filterable Data Grid</div>
-        </div>
-        <div class="filters">
-          <button id="btnKanban" class="active-tab" onclick="setExplorerMode('kanban')">Kanban Board</button>
-          <button id="btnTable" onclick="setExplorerMode('table')">Data Table</button>
-          <input type="text" id="searchBox" placeholder="Search ID..." oninput="renderExplorer()" />
-          <select id="roleFilter" onchange="renderExplorer()">
-            <option value="">All Roles</option>
-            <option value="requester">requester</option>
-            <option value="agent">agent</option>
-            <option value="owner">owner</option>
-          </select>
-          <select id="reviewerFilter" onchange="renderExplorer()">
-            <option value="">All Reviewers</option>
-            <option value="recruiter">recruiter</option>
-            <option value="viewer">viewer</option>
-          </select>
-        </div>
-      </div>
-      <div id="explorerContainer"></div>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <div>
-          <h2 class="card-title">Automated Validation Evidence (T01&ndash;T05)</h2>
-          <div class="card-sub">Observed results generated by <code>scripts/run-workflow.ps1</code></div>
-        </div>
-        <span class="pill ok" id="valSummaryPill">5 / 5 Passing</span>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Test Case</th>
-              <th>Expected</th>
-              <th>Observed</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="validationBody"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
-
-  <div class="toast-wrap" id="toastWrap"></div>
+  </div>
 
   <script>
     let records = [];
     let workflow = null;
+    let validationRows = [];
     let selectedId = "";
-    let explorerMode = "kanban";
+    let currentView = "overview";
+    let originHistory = ["overview"];
+    let explorerMode = "table";
     let sessionAudit = [];
+    let activeOriginRole = "recruiter";
 
-    function toast(msg, ok = true) {
-      const wrap = document.getElementById("toastWrap");
-      const el = document.createElement("div");
-      el.className = "toast " + (ok ? "ok" : "bad");
-      el.textContent = msg;
-      wrap.appendChild(el);
-      setTimeout(() => el.remove(), 3200);
+    const ORIGIN_PROFILES = {
+      recruiter: { name: "Recruiter", label: "Active Origin · Reviewer", initials: "RC", scope: "4 Transitions Allowed", readonly: false },
+      owner: { name: "Hiring Manager", label: "Active Origin · Owner", initials: "OW", scope: "Full Access + Reopen", readonly: false },
+      requester: { name: "Candidate", label: "Active Origin · Requester", initials: "RQ", scope: "Submit & Withdraw Only", readonly: false },
+      agent: { name: "Sourcing Agent", label: "Active Origin · Agent", initials: "AG", scope: "Submit & Pending Withdraw", readonly: false },
+      viewer: { name: "Observer", label: "Active Origin · Read-Only", initials: "VW", scope: "Read-Only (0 Transitions)", readonly: true }
+    };
+
+    function toggleSidebar() {
+      const sb = document.getElementById("sidebar");
+      if (window.innerWidth <= 820) sb.classList.toggle("open-mobile");
+      else sb.classList.toggle("collapsed");
     }
 
-    function toggleTheme() {
-      document.body.classList.toggle("light");
-      document.getElementById("themeBtn").textContent = document.body.classList.contains("light") ? "Dark Mode" : "Light Mode";
-    }
-
-    function statusPill(status) {
-      if (status === "open") return `<span class="pill ok">${status}</span>`;
-      if (status === "pending") return `<span class="pill warn">${status}</span>`;
-      return `<span class="pill info">${status}</span>`;
-    }
-
-    function validationPill(v) {
-      if (v === "VALID" || v === "PASS") return `<span class="pill ok">${v}</span>`;
-      if (v === "VALID_WITH_DATE_FORMAT_WARNING") return `<span class="pill warn">NON-ISO DATE</span>`;
-      return `<span class="pill bad">${v}</span>`;
-    }
-
-    async function loadAll() {
-      const [recRes, wfRes, valRes] = await Promise.all([
-        fetch("/api/records"),
-        fetch("/api/workflow"),
-        fetch("/api/validation")
-      ]);
-      records = await recRes.json();
-      workflow = await wfRes.json();
-      const validationRows = await valRes.json();
-
-      if (!selectedId && records.length > 0) selectedId = records[0].application_id;
-      renderAll();
-      renderValidation(validationRows);
-    }
-
-    function renderAll() {
-      renderKpis();
-      populateSelect();
-      renderDualLens();
+    function setOriginRole(role) {
+      activeOriginRole = role;
+      document.getElementById("originRoleSelect").value = role;
+      document.getElementById("actorSelect").value = role;
+      const p = ORIGIN_PROFILES[role];
+      document.getElementById("originAvatar").textContent = p.initials;
+      document.getElementById("originPersonaName").textContent = p.name;
+      document.getElementById("originPersonaRole").textContent = p.label;
+      document.getElementById("originScopeText").textContent = p.scope;
+      document.getElementById("originScopePill").className = "origin-scope-pill" + (p.readonly ? " readonly" : "");
+      renderOriginAwareMenu();
       renderSvgStateMachine();
-      renderRbacHeatmap();
-      renderExplorer();
+      renderOriginCrumb();
     }
 
-    function renderKpis() {
-      const c = { total: records.length, pending: 0, open: 0, closed: 0, needsRecruiter: 0 };
-      records.forEach(r => {
-        if (r.status === "pending") c.pending++;
-        if (r.status === "open") c.open++;
-        if (r.status === "closed") c.closed++;
-        if (r.status !== "closed" && r.reviewer_role === "viewer") c.needsRecruiter++;
-      });
-      document.getElementById("kpiGrid").innerHTML = `
-        <div class="kpi-card"><div class="kpi-label">Total Applications</div><div class="kpi-value">${c.total}</div><div class="kpi-foot">Practice CSV + JSON synced</div></div>
-        <div class="kpi-card"><div class="kpi-label">Pending Triage</div><div class="kpi-value" style="color:var(--amber)">${c.pending}</div><div class="kpi-foot">Awaiting screening</div></div>
-        <div class="kpi-card"><div class="kpi-label">Open Pipeline</div><div class="kpi-value" style="color:var(--emerald)">${c.open}</div><div class="kpi-foot">Active interviews &amp; review</div></div>
-        <div class="kpi-card"><div class="kpi-label">Closed Archived</div><div class="kpi-value" style="color:var(--cyan)">${c.closed}</div><div class="kpi-foot">Terminal / owner reopen only</div></div>
-        <div class="kpi-card"><div class="kpi-label">Needs Recruiter</div><div class="kpi-value" style="color:var(--rose)">${c.needsRecruiter}</div><div class="kpi-foot">Assigned to read-only viewer</div></div>
+    function navigateTo(view, filterPreset = "") {
+      if (view !== currentView) {
+        originHistory.push(view);
+        if (originHistory.length > 5) originHistory.shift();
+      }
+      currentView = view;
+      document.querySelectorAll(".view-panel").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + view).classList.add("active");
+
+      if (view === "applications") {
+        if (filterPreset === "pending") {
+          document.getElementById("statusFilter").value = "pending";
+          document.getElementById("reviewerFilter").value = "";
+        } else if (filterPreset === "viewer-locked") {
+          document.getElementById("statusFilter").value = "";
+          document.getElementById("reviewerFilter").value = "viewer";
+        } else if (filterPreset === "all") {
+          document.getElementById("statusFilter").value = "";
+          document.getElementById("reviewerFilter").value = "";
+        }
+        renderExplorer();
+      }
+      renderOriginAwareMenu();
+      renderOriginCrumb();
+      if (window.innerWidth <= 820) document.getElementById("sidebar").classList.remove("open-mobile");
+    }
+
+    function goBackOrigin() {
+      if (originHistory.length > 1) {
+        originHistory.pop();
+        const prev = originHistory[originHistory.length - 1];
+        currentView = prev;
+        document.querySelectorAll(".view-panel").forEach(v => v.classList.remove("active"));
+        document.getElementById("view-" + prev).classList.add("active");
+        renderOriginAwareMenu();
+        renderOriginCrumb();
+      }
+    }
+
+    function renderOriginCrumb() {
+      const labels = { overview: "Overview", studio: "Workflow & RBAC", applications: "Applications", validation: "Validation" };
+      const prev = originHistory.length > 1 ? originHistory[originHistory.length - 2] : null;
+      document.getElementById("originCrumb").innerHTML = `
+        <span>Origin: <b>${activeOriginRole}</b></span>
+        <span>&rsaquo;</span>
+        <b>${labels[currentView]}</b>
+        ${prev ? `<button onclick="goBackOrigin()">&larr; Back</button>` : ""}
       `;
+    }
+
+    function renderOriginAwareMenu() {
+      const pendingCount = records.filter(r => r.status === "pending").length;
+      const lockedCount = records.filter(r => r.status !== "closed" && r.reviewer_role === "viewer").length;
+      const p = ORIGIN_PROFILES[activeOriginRole];
+
+      document.getElementById("originAwareMenu").innerHTML = `
+        <div class="nav-section">
+          <div class="nav-label hide-collapsed">Workspace</div>
+          <button class="nav-item ${currentView === "overview" ? "active" : ""}" onclick="navigateTo('overview')">
+            <span class="nav-left"><span>&#9638;</span><span class="hide-collapsed">Overview</span></span>
+            <span class="nav-badge hide-collapsed">${records.length}</span>
+          </button>
+          <button class="nav-item ${currentView === "studio" ? "active" : ""} ${p.readonly ? "locked" : ""}" onclick="navigateTo('studio')">
+            <span class="nav-left"><span>&#9881;</span><span class="hide-collapsed">Workflow &amp; RBAC</span></span>
+            <span class="nav-badge ${p.readonly ? "lock" : ""} hide-collapsed">${p.readonly ? "Read-Only" : "Live"}</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-label hide-collapsed">Applications (${activeOriginRole})</div>
+          <button class="nav-item ${currentView === "applications" ? "active" : ""}" onclick="navigateTo('applications', 'all')">
+            <span class="nav-left"><span>&#128196;</span><span class="hide-collapsed">All Records</span></span>
+            <span class="nav-badge hide-collapsed">${records.length}</span>
+          </button>
+          <button class="nav-item" onclick="navigateTo('applications', 'pending')">
+            <span class="nav-left"><span>&#9203;</span><span class="hide-collapsed">Pending Triage</span></span>
+            <span class="nav-badge warn hide-collapsed">${pendingCount}</span>
+          </button>
+          <button class="nav-item" onclick="navigateTo('applications', 'viewer-locked')">
+            <span class="nav-left"><span>&#128274;</span><span class="hide-collapsed">Needs Recruiter</span></span>
+            <span class="nav-badge lock hide-collapsed">${lockedCount}</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-label hide-collapsed">Verification</div>
+          <button class="nav-item ${currentView === "validation" ? "active" : ""}" onclick="navigateTo('validation')">
+            <span class="nav-left"><span>&#10004;</span><span class="hide-collapsed">Validation (T01&ndash;T05)</span></span>
+            <span class="nav-badge hide-collapsed">${validationRows.length}</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function donutSvg(pct, color) {
+      const r = 26, circ = 2 * Math.PI * r;
+      const offset = circ - (pct / 100) * circ;
+      return `
+        <div class="ring-wrap">
+          <svg viewBox="0 0 66 66">
+            <circle cx="33" cy="33" r="${r}" fill="none" stroke="var(--border)" stroke-width="6"></circle>
+            <circle cx="33" cy="33" r="${r}" fill="none" stroke="${color}" stroke-width="6"
+              stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"></circle>
+          </svg>
+          <div class="ring-center">${pct}%</div>
+        </div>
+      `;
+    }
+
+    function renderOverview() {
+      const total = records.length || 1;
+      const openC = records.filter(r => r.status === "open").length;
+      const pendC = records.filter(r => r.status === "pending").length;
+      const closedC = records.filter(r => r.status === "closed").length;
+      const lockedC = records.filter(r => r.status !== "closed" && r.reviewer_role === "viewer").length;
+
+      const openPct = Math.round((openC / total) * 100);
+      const pendPct = Math.round((pendC / total) * 100);
+      const closedPct = Math.round((closedC / total) * 100);
+      const lockedPct = Math.round((lockedC / total) * 100);
+
+      document.getElementById("kpiRow").innerHTML = `
+        <div class="card kpi-card" onclick="navigateTo('applications', 'all')">
+          <div><div class="kpi-label">Applications</div><div class="kpi-num">${records.length}</div></div>
+          ${donutSvg(100, "var(--purple)")}
+        </div>
+        <div class="card kpi-card" onclick="navigateTo('applications')">
+          <div><div class="kpi-label">Open Pipeline</div><div class="kpi-num">${openC}</div></div>
+          ${donutSvg(openPct, "var(--green)")}
+        </div>
+        <div class="card kpi-card" onclick="navigateTo('applications', 'pending')">
+          <div><div class="kpi-label">Pending Triage</div><div class="kpi-num">${pendC}</div></div>
+          ${donutSvg(pendPct, "var(--amber)")}
+        </div>
+      `;
+
+      const dates = ["Submitted Date 1", "Submitted Date 2", "Submitted Date 3", "Submitted Date 4", "Submitted Date 5"];
+      const barData = dates.map((d, i) => {
+        const sub = records.filter(r => r.submitted_date === d);
+        const act = sub.filter(r => r.status === "open" || r.reviewer_role === "recruiter");
+        return { label: "Date " + (i + 1), total: sub.length, actionable: act.length };
+      });
+      const maxVal = Math.max(6, ...barData.map(b => b.total));
+
+      document.getElementById("barChartWrap").innerHTML = `
+        <svg viewBox="0 0 420 175" style="width:100%; height:auto; display:block;">
+          ${[0, 2, 4, 6].map(tick => {
+            const y = 144 - (tick / maxVal) * 118;
+            return `<line x1="28" y1="${y}" x2="410" y2="${y}" stroke="var(--border)" stroke-width="1"/>
+                    <text x="18" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--muted)">${tick}</text>`;
+          }).join("")}
+          ${barData.map((b, i) => {
+            const gx = 48 + i * 74;
+            const h1 = (b.total / maxVal) * 118;
+            const h2 = (b.actionable / maxVal) * 118;
+            return `
+              <rect x="${gx}" y="${144 - h1}" width="14" height="${h1}" rx="4" fill="var(--purple)"></rect>
+              <rect x="${gx + 18}" y="${144 - h2}" width="14" height="${h2}" rx="4" fill="var(--green)"></rect>
+              <text x="${gx + 16}" y="162" text-anchor="middle" font-size="10" fill="var(--muted)">${b.label}</text>
+            `;
+          }).join("")}
+        </svg>
+      `;
+
+      const rolesSummary = [
+        { label: "Owner (Hiring Manager)", count: records.filter(r => r.role === "owner").length },
+        { label: "Agent (Sourcing Partner)", count: records.filter(r => r.role === "agent").length },
+        { label: "Requester (Candidate)", count: records.filter(r => r.role === "requester").length },
+        { label: "Recruiter (Active Reviewer)", count: records.filter(r => r.reviewer_role === "recruiter").length }
+      ];
+      document.getElementById("roleBreakdownList").innerHTML = rolesSummary.map(item => `
+        <div class="list-row"><span style="font-weight:600;">${item.label}</span><b>${item.count}</b></div>
+      `).join("");
+
+      document.getElementById("stackedBar").innerHTML = `
+        <div style="width:${openPct}%; background:var(--green);"></div>
+        <div style="width:${pendPct}%; background:var(--amber);"></div>
+        <div style="width:${lockedPct}%; background:var(--red);"></div>
+        <div style="width:${closedPct}%; background:var(--purple);"></div>
+      `;
+      const statRows = [
+        { label: "Open / Active", pct: openPct, color: "var(--green)", bg: "rgba(16,185,129,0.12)" },
+        { label: "Pending / Triage", pct: pendPct, color: "var(--amber)", bg: "rgba(245,158,11,0.12)" },
+        { label: "Viewer-Locked (Needs Recruiter)", pct: lockedPct, color: "var(--red)", bg: "rgba(239,68,68,0.12)" },
+        { label: "Closed / Archived", pct: closedPct, color: "var(--purple)", bg: "rgba(108,92,231,0.12)" }
+      ];
+      document.getElementById("statusBreakdownRows").innerHTML = statRows.map(s => `
+        <div class="list-row">
+          <span style="display:flex; align-items:center; gap:9px; font-weight:600;">
+            <span style="width:9px; height:9px; border-radius:50%; background:${s.color}; display:inline-block;"></span>${s.label}
+          </span>
+          <span class="pct-pill" style="color:${s.color}; background:${s.bg};">${String(s.pct).padStart(2, "0")}%</span>
+        </div>
+      `).join("");
+
+      if (workflow) {
+        document.getElementById("stateMapSummary").innerHTML = ["pending", "open", "closed"].map(k => {
+          const s = workflow.states[k];
+          return `
+            <div class="list-row">
+              <div>
+                <div><span class="pill ${k === "open" ? "ok" : k === "pending" ? "warn" : "info"}">${k}</span></div>
+                <div style="font-size:0.74rem; color:var(--muted); margin-top:4px;">Candidate: <code>${s.candidate_state}</code></div>
+                <div style="font-size:0.74rem; color:var(--muted); margin-top:2px;">Recruiter: <code>${s.recruiter_state}</code></div>
+              </div>
+              <button class="top-btn" style="height:28px; font-size:0.72rem;" onclick="navigateTo('studio')">Test</button>
+            </div>
+          `;
+        }).join("");
+      }
     }
 
     function populateSelect() {
       const sel = document.getElementById("appSelect");
       sel.innerHTML = records.map(r =>
-        `<option value="${r.application_id}" ${r.application_id === selectedId ? "selected" : ""}>${r.application_id} · ${r.status.toUpperCase()} (${r.role} / ${r.reviewer_role})</option>`
+        `<option value="${r.application_id}" ${r.application_id === selectedId ? "selected" : ""}>${r.application_id} (${r.status} · ${r.role}/${r.reviewer_role})</option>`
       ).join("");
       sel.onchange = () => {
         selectedId = sel.value;
         renderDualLens();
         renderSvgStateMachine();
-        renderExplorer();
       };
-      document.getElementById("actorSelect").onchange = () => renderSvgStateMachine();
+      document.getElementById("actorSelect").onchange = (e) => setOriginRole(e.target.value);
     }
 
     function renderDualLens() {
       const rec = records.find(r => r.application_id === selectedId);
       if (!rec) return;
-      const step = rec.status === "pending" ? 1 : rec.status === "open" ? 2 : 3;
       document.getElementById("dualLens").innerHTML = `
         <div class="lens-box">
-          <div class="lens-tag">Candidate Portal View</div>
-          <div class="lens-title">${rec.candidate_state}</div>
-          <div class="card-sub">Role: <code>${rec.role}</code> · Submitted: <code>${rec.submitted_date}</code></div>
-          <div class="step-track">
-            <div class="step-seg ${step >= 1 ? "on" : ""}"></div>
-            <div class="step-seg ${step >= 2 ? "on" : ""}"></div>
-            <div class="step-seg ${step >= 3 ? "on" : ""}"></div>
-          </div>
+          <div style="font-size:0.7rem; font-weight:800; color:var(--blue); text-transform:uppercase;">Candidate State</div>
+          <div style="font-size:0.88rem; font-weight:700; margin:4px 0;">${rec.candidate_state}</div>
+          <div style="font-size:0.75rem; color:var(--muted);">Submitter: <code>${rec.role}</code> &middot; ${rec.submitted_date}</div>
         </div>
         <div class="lens-box">
-          <div class="lens-tag" style="color:var(--indigo)">Recruiter ATS View</div>
-          <div class="lens-title">${rec.recruiter_state}</div>
-          <div class="card-sub">Reviewer: <code>${rec.reviewer_role}</code> ${rec.requires_recruiter_assignment ? '· <span class="pill bad">Needs Recruiter</span>' : '· <span class="pill ok">Actionable</span>'}</div>
-          <div class="step-track">
-            <div class="step-seg ${step >= 1 ? "on" : ""}"></div>
-            <div class="step-seg ${step >= 2 ? "on" : ""}"></div>
-            <div class="step-seg ${step >= 3 ? "on" : ""}"></div>
-          </div>
+          <div style="font-size:0.7rem; font-weight:800; color:var(--purple); text-transform:uppercase;">Recruiter State</div>
+          <div style="font-size:0.88rem; font-weight:700; margin:4px 0;">${rec.recruiter_state}</div>
+          <div style="font-size:0.75rem; color:var(--muted);">Reviewer: <code>${rec.reviewer_role}</code> ${rec.requires_recruiter_assignment ? '<span class="pill bad">Needs Recruiter</span>' : '<span class="pill ok">Actionable</span>'}</div>
         </div>
       `;
     }
@@ -594,26 +762,21 @@
     function renderSvgStateMachine() {
       const rec = records.find(r => r.application_id === selectedId);
       if (!rec) return;
-      const actor = document.getElementById("actorSelect").value;
-
-      ["pending", "open"].forEach(st => {
-        const g = document.getElementById("node-" + st);
-        g.classList.toggle("node-active", rec.status === st);
+      ["pending", "open", "closed"].forEach(st => {
+        document.getElementById("node-" + st).classList.toggle("node-active", rec.status === st);
       });
-      document.getElementById("node-closed-vis").classList.toggle("node-active", rec.status === "closed");
-
-      const edgePairs = [
+      const edges = [
         ["pending", "open", "edge-pending-open"],
         ["open", "pending", "edge-open-pending"],
         ["open", "closed", "edge-open-closed"],
         ["closed", "open", "edge-closed-open"],
         ["pending", "closed", "edge-pending-closed"]
       ];
-      edgePairs.forEach(([fromS, toS, id]) => {
+      edges.forEach(([f, t, id]) => {
         const el = document.getElementById(id);
-        const allowed = (rec.status === fromS) && canActorMove(fromS, toS, actor);
-        el.setAttribute("class", "edge-path " + (allowed ? "edge-allowed" : "edge-denied"));
-        el.setAttribute("marker-end", allowed ? "url(#arrow-allow)" : "url(#arrow-deny)");
+        const ok = (rec.status === f) && canActorMove(f, t, activeOriginRole);
+        el.setAttribute("class", "edge-path " + (ok ? "edge-allowed" : "edge-denied"));
+        el.setAttribute("marker-end", ok ? "url(#arrow-allow)" : "url(#arrow-deny)");
       });
     }
 
@@ -625,12 +788,11 @@
         .map(t => `
           <tr>
             <td><code>${t.from_state}&rarr;${t.to_state}</code></td>
-            ${roles.map(role => {
-              const ok = t.allowed_actors.includes(role);
-              if (!ok) return `<td class="rbac-cell-no">&mdash;</td>`;
+            ${roles.map(r => {
+              if (!t.allowed_actors.includes(r)) return `<td style="color:var(--muted); opacity:0.5;">&mdash;</td>`;
               return t.requires_reason
-                ? `<td class="rbac-cell-warn" title="Requires audit reason">Reason</td>`
-                : `<td class="rbac-cell-ok">Allow</td>`;
+                ? `<td style="color:var(--amber); font-weight:700;">Reason</td>`
+                : `<td style="color:var(--green); font-weight:700;">Allow</td>`;
             }).join("")}
           </tr>
         `).join("");
@@ -638,19 +800,16 @@
 
     function setExplorerMode(mode) {
       explorerMode = mode;
-      document.getElementById("btnKanban").classList.toggle("active-tab", mode === "kanban");
-      document.getElementById("btnTable").classList.toggle("active-tab", mode === "table");
       renderExplorer();
     }
 
     function renderExplorer() {
       const q = document.getElementById("searchBox").value.trim().toLowerCase();
-      const rf = document.getElementById("roleFilter").value;
+      const sf = document.getElementById("statusFilter").value;
       const rvf = document.getElementById("reviewerFilter").value;
-
       const filtered = records.filter(r =>
         (!q || r.application_id.toLowerCase().includes(q)) &&
-        (!rf || r.role === rf) &&
+        (!sf || r.status === sf) &&
         (!rvf || r.reviewer_role === rvf)
       );
 
@@ -658,29 +817,22 @@
       if (explorerMode === "kanban") {
         const lanes = [
           { key: "pending", title: "Pending · Intake Triage", color: "var(--amber)" },
-          { key: "open", title: "Open · Active Pipeline", color: "var(--emerald)" },
-          { key: "closed", title: "Closed · Archived", color: "var(--cyan)" }
+          { key: "open", title: "Open · Active Pipeline", color: "var(--green)" },
+          { key: "closed", title: "Closed · Archived", color: "var(--blue)" }
         ];
         container.innerHTML = `<div class="kanban-grid">${lanes.map(l => {
           const items = filtered.filter(r => r.status === l.key);
           return `
             <div class="lane">
-              <div class="lane-head">
-                <span style="color:${l.color}">${l.title}</span>
-                <span class="pill">${items.length}</span>
-              </div>
+              <div class="lane-head"><span style="color:${l.color}">${l.title}</span><span class="pill">${items.length}</span></div>
               <div class="lane-list">
                 ${items.map(r => `
-                  <div class="app-card ${r.application_id === selectedId ? "selected" : ""}" onclick="selectRecord('${r.application_id}')">
-                    <div class="app-card-top">
+                  <div class="app-card ${r.application_id === selectedId ? "selected" : ""}" onclick="selectRecord('${r.application_id}'); navigateTo('studio');">
+                    <div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:0.83rem;">
                       <span>${r.application_id}</span>
                       ${r.requires_recruiter_assignment ? '<span class="pill bad">viewer-locked</span>' : `<span class="pill">${r.reviewer_role}</span>`}
                     </div>
-                    <div class="app-card-meta">
-                      <span>Role: <b>${r.role}</b></span>
-                      <span>&middot;</span>
-                      <span>${r.submitted_date}</span>
-                    </div>
+                    <div style="font-size:0.74rem; color:var(--muted); margin-top:4px;">Role: <b>${r.role}</b> &middot; ${r.submitted_date}</div>
                   </div>
                 `).join("")}
               </div>
@@ -691,23 +843,17 @@
         container.innerHTML = `
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Application ID</th><th>Role</th><th>Status</th><th>Candidate State</th>
-                  <th>Recruiter State</th><th>Submitted Date</th><th>Reviewer</th><th>Validation</th>
-                </tr>
-              </thead>
+              <thead><tr><th>ID</th><th>Role</th><th>Status</th><th>Candidate State</th><th>Recruiter State</th><th>Date</th><th>Reviewer</th></tr></thead>
               <tbody>
                 ${filtered.map(r => `
-                  <tr class="${r.application_id === selectedId ? "selected" : ""}" style="cursor:pointer" onclick="selectRecord('${r.application_id}')">
+                  <tr style="cursor:pointer" onclick="selectRecord('${r.application_id}'); navigateTo('studio');">
                     <td><code>${r.application_id}</code></td>
                     <td>${r.role}</td>
-                    <td>${statusPill(r.status)}</td>
+                    <td><span class="pill ${r.status === "open" ? "ok" : r.status === "pending" ? "warn" : "info"}">${r.status}</span></td>
                     <td><code>${r.candidate_state}</code></td>
                     <td><code>${r.recruiter_state}</code></td>
                     <td>${r.submitted_date}</td>
-                    <td>${r.reviewer_role} ${r.requires_recruiter_assignment ? '<span class="pill bad">read-only</span>' : ""}</td>
-                    <td>${validationPill(r.validation_status)}</td>
+                    <td>${r.reviewer_role} ${r.requires_recruiter_assignment ? '<span class="pill bad">locked</span>' : ""}</td>
                   </tr>
                 `).join("")}
               </tbody>
@@ -717,16 +863,16 @@
       }
     }
 
-    function renderValidation(rows) {
-      const passCount = rows.filter(r => r.pass_fail === "PASS").length;
-      document.getElementById("valSummaryPill").textContent = `${passCount} / ${rows.length} Passing`;
-      document.getElementById("validationBody").innerHTML = rows.map(v => `
+    function renderValidation() {
+      const passCount = validationRows.filter(r => r.pass_fail === "PASS").length;
+      document.getElementById("valSummaryPill").textContent = `${passCount} / ${validationRows.length} Passing`;
+      document.getElementById("validationBody").innerHTML = validationRows.map(v => `
         <tr>
           <td><code>${v.test_id}</code></td>
           <td>${v.test_case}</td>
           <td>${v.expected}</td>
           <td>${v.observed}</td>
-          <td>${validationPill(v.pass_fail)}</td>
+          <td><span class="pill ${v.pass_fail === "PASS" ? "ok" : "bad"}">${v.pass_fail}</span></td>
         </tr>
       `).join("");
     }
@@ -736,13 +882,11 @@
       populateSelect();
       renderDualLens();
       renderSvgStateMachine();
-      renderExplorer();
     }
 
     async function attemptTransition(toState) {
       const rec = records.find(r => r.application_id === selectedId);
       if (!rec) return;
-      const actor = document.getElementById("actorSelect").value;
       const reason = document.getElementById("reasonInput").value.trim();
 
       const res = await fetch("/api/transition", {
@@ -752,30 +896,25 @@
           application_id: rec.application_id,
           from_state: rec.status,
           to_state: toState,
-          actor_role: actor,
+          actor_role: activeOriginRole,
           reason: reason
         })
       });
       const data = await res.json();
       const box = document.getElementById("transitionResult");
       box.className = "result-banner " + (data.allowed ? "allowed" : "denied");
-      box.innerHTML = `<span><strong>${data.allowed ? "ALLOWED (HTTP 200)" : "DENIED (HTTP 403)"}</strong> &mdash; ${data.reason}</span>`;
+      box.innerHTML = `<strong>${data.allowed ? "ALLOWED (HTTP 200)" : "DENIED (HTTP 403)"}</strong> &mdash; ${data.reason}`;
 
-      toast(`${rec.application_id}: ${data.allowed ? "Moved to " + toState : "Blocked (" + actor + ")"}`, data.allowed);
-
-      const entry = {
+      sessionAudit.unshift({
         timestamp: new Date().toISOString(),
         application_id: rec.application_id,
-        actor_role: actor,
+        actor_role: activeOriginRole,
         from_state: rec.status,
         to_state: toState,
-        allowed: data.allowed,
-        reason: data.reason
-      };
-      sessionAudit.unshift(entry);
-      const logEl = document.getElementById("auditLog");
-      logEl.innerHTML = sessionAudit.map(item =>
-        `<div class="audit-item">[${new Date(item.timestamp).toLocaleTimeString()}] <b>${item.application_id}</b> · ${item.actor_role} · ${item.from_state}&rarr;${item.to_state} · <span style="color:${item.allowed ? "var(--emerald)" : "var(--rose)"}">${item.allowed ? "ALLOW" : "DENY"}</span></div>`
+        allowed: data.allowed
+      });
+      document.getElementById("auditLog").innerHTML = sessionAudit.map(i =>
+        `<div class="audit-item">[${new Date(i.timestamp).toLocaleTimeString()}] <b>${i.application_id}</b> · ${i.actor_role} · ${i.from_state}&rarr;${i.to_state} · <b style="color:${i.allowed ? "var(--green)" : "var(--red)"}">${i.allowed ? "ALLOW" : "DENY"}</b></div>`
       ).join("");
 
       if (data.allowed && data.updated_state) {
@@ -783,30 +922,52 @@
         rec.candidate_state = data.updated_state.candidate_state;
         rec.recruiter_state = data.updated_state.recruiter_state;
         rec.requires_recruiter_assignment = (rec.status !== "closed" && rec.reviewer_role === "viewer");
-        renderAll();
+        renderOverview();
+        populateSelect();
+        renderDualLens();
+        renderSvgStateMachine();
+        renderOriginAwareMenu();
       }
     }
 
-    function exportAuditLog() {
-      const blob = new Blob([JSON.stringify(sessionAudit, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "swynex-transition-audit-log.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      toast("Exported session audit log JSON", true);
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle("dark");
+      localStorage.setItem("rp-theme", isDark ? "dark" : "light");
+      document.getElementById("themeBtn").textContent = isDark ? "Light Mode" : "Dark Mode";
     }
 
-    async function resetSession() {
-      await loadAll();
-      document.getElementById("transitionResult").className = "result-banner";
-      document.getElementById("transitionResult").innerHTML = "<span>Reloaded original 24 working-output records from localhost server.</span>";
-      toast("Dataset reset to original 24 records", true);
+    function applySavedTheme() {
+      const saved = localStorage.getItem("rp-theme");
+      const isDark = saved === "dark";
+      document.body.classList.toggle("dark", isDark);
+      document.getElementById("themeBtn").textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+
+    async function loadAll() {
+      applySavedTheme();
+      const [recRes, wfRes, valRes] = await Promise.all([
+        fetch("/api/records"),
+        fetch("/api/workflow"),
+        fetch("/api/validation")
+      ]);
+      records = await recRes.json();
+      workflow = await wfRes.json();
+      validationRows = await valRes.json();
+      if (!selectedId && records.length > 0) selectedId = records[0].application_id;
+
+      document.getElementById("originRoleSelect").onchange = (e) => setOriginRole(e.target.value);
+      renderOverview();
+      populateSelect();
+      renderDualLens();
+      renderSvgStateMachine();
+      renderRbacHeatmap();
+      renderValidation();
+      setOriginRole(activeOriginRole);
     }
 
     loadAll().catch(err => {
-      toast("API Error: " + err.message, false);
+      document.getElementById("transitionResult").className = "result-banner denied";
+      document.getElementById("transitionResult").textContent = "API Error: " + err.message;
     });
   </script>
 </body>
