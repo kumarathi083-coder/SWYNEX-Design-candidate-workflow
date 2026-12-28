@@ -472,6 +472,53 @@
             </div>
           </div>
         </section>
+
+        <!-- 5. APPLICATION API (Task 02 Integrated) -->
+        <section id="view-api" class="view-panel">
+          <div class="studio-grid">
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">Create Application</h2>
+                <span class="pill info">POST /api/applications</span>
+              </div>
+              <div class="controls-row">
+                <div><label for="api_id">application_id</label><input type="text" id="api_id" value="SYNTH-0010" /></div>
+                <div>
+                  <label for="api_role">role</label>
+                  <select id="api_role"><option value="requester">requester</option><option value="agent">agent</option><option value="owner">owner</option></select>
+                </div>
+                <div>
+                  <label for="api_status">status</label>
+                  <select id="api_status"><option value="pending">pending</option><option value="open">open</option><option value="closed">closed</option></select>
+                </div>
+                <div><label for="api_date">submitted_date</label><input type="text" id="api_date" value="2026-12-29T00:00:00Z" /></div>
+                <div>
+                  <label for="api_reviewer">reviewer_role</label>
+                  <select id="api_reviewer"><option value="recruiter">recruiter</option><option value="viewer">viewer</option></select>
+                </div>
+              </div>
+              <button class="btn-blue" onclick="apiCreateApplication()">Send POST</button>
+              <pre id="apiCreateResp" style="margin-top:12px; padding:10px; border-radius:10px; background:var(--surface-soft); border:1px solid var(--border); font-size:0.75rem; overflow-x:auto; max-height:200px;">Ready to create a synthetic record...</pre>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">Update Status</h2>
+                <span class="pill info">PATCH /api/applications/{id}/status</span>
+              </div>
+              <div class="controls-row">
+                <div><label for="api_s_id">application_id</label><select id="api_s_id"></select></div>
+                <div>
+                  <label for="api_s_status">new status</label>
+                  <select id="api_s_status"><option value="open">open</option><option value="pending">pending</option><option value="closed">closed</option></select>
+                </div>
+                <div><label for="api_s_reason">reason (hold / reopen)</label><input type="text" id="api_s_reason" placeholder="Required for hold or reopen" /></div>
+              </div>
+              <button class="btn-blue" onclick="apiUpdateStatus()">Send PATCH (as active origin)</button>
+              <pre id="apiStatusResp" style="margin-top:12px; padding:10px; border-radius:10px; background:var(--surface-soft); border:1px solid var(--border); font-size:0.75rem; overflow-x:auto; max-height:200px;">Uses active origin role from sidebar...</pre>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </div>
@@ -556,7 +603,7 @@
     }
 
     function renderOriginCrumb() {
-      const labels = { overview: "Overview", studio: "Workflow & RBAC", applications: "Applications", validation: "Validation" };
+      const labels = { overview: "Overview", studio: "Workflow & RBAC", api: "Application API", applications: "Applications", validation: "Validation" };
       const prev = originHistory.length > 1 ? originHistory[originHistory.length - 2] : null;
       document.getElementById("originCrumb").innerHTML = `
         <span>Origin: <b>${activeOriginRole}</b></span>
@@ -581,6 +628,10 @@
           <button class="nav-item ${currentView === "studio" ? "active" : ""} ${p.readonly ? "locked" : ""}" onclick="navigateTo('studio')">
             <span class="nav-left"><span>&#9881;</span><span class="hide-collapsed">Workflow &amp; RBAC</span></span>
             <span class="nav-badge ${p.readonly ? "lock" : ""} hide-collapsed">${p.readonly ? "Read-Only" : "Live"}</span>
+          </button>
+          <button class="nav-item ${currentView === "api" ? "active" : ""}" onclick="navigateTo('api')">
+            <span class="nav-left"><span>&#128268;</span><span class="hide-collapsed">Application API</span></span>
+            <span class="nav-badge hide-collapsed">REST</span>
           </button>
         </div>
 
@@ -730,9 +781,12 @@
 
     function populateSelect() {
       const sel = document.getElementById("appSelect");
-      sel.innerHTML = records.map(r =>
+      const opts = records.map(r =>
         `<option value="${r.application_id}" ${r.application_id === selectedId ? "selected" : ""}>${r.application_id} (${r.status} · ${r.role}/${r.reviewer_role})</option>`
       ).join("");
+      sel.innerHTML = opts;
+      const apiSel = document.getElementById("api_s_id");
+      if (apiSel) apiSel.innerHTML = opts;
       sel.onchange = () => {
         selectedId = sel.value;
         renderDualLens();
@@ -946,6 +1000,57 @@
       const isDark = saved === "dark";
       document.body.classList.toggle("dark", isDark);
       document.getElementById("themeBtn").textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+
+    async function apiCreateApplication() {
+      const payload = {
+        application_id: document.getElementById("api_id").value.trim(),
+        role: document.getElementById("api_role").value,
+        status: document.getElementById("api_status").value,
+        submitted_date: document.getElementById("api_date").value.trim(),
+        reviewer_role: document.getElementById("api_reviewer").value
+      };
+      const res = await fetch("/api/applications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      document.getElementById("apiCreateResp").textContent = `HTTP ${res.status}\n` + JSON.stringify(data, null, 2);
+      if (res.ok) {
+        const recRes = await fetch("/api/records");
+        records = await recRes.json();
+        renderOverview();
+        populateSelect();
+        renderOriginAwareMenu();
+        renderExplorer();
+      }
+    }
+
+    async function apiUpdateStatus() {
+      const id = document.getElementById("api_s_id").value;
+      const payload = {
+        status: document.getElementById("api_s_status").value,
+        actor_role: activeOriginRole,
+        reason: document.getElementById("api_s_reason").value.trim()
+      };
+      const res = await fetch(`/api/applications/${encodeURIComponent(id)}/status`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      document.getElementById("apiStatusResp").textContent = `HTTP ${res.status}\n` + JSON.stringify(data, null, 2);
+      if (res.ok) {
+        const recRes = await fetch("/api/records");
+        records = await recRes.json();
+        renderOverview();
+        populateSelect();
+        renderDualLens();
+        renderSvgStateMachine();
+        renderOriginAwareMenu();
+        renderExplorer();
+      }
     }
 
     async function loadAll() {
