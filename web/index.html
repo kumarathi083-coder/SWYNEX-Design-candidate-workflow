@@ -6,34 +6,34 @@
   <title>Recruitment Portal</title>
   <style>
     :root {
-      --bg: #f4f6f8;
+      --bg: #f4f6fb;
       --surface: #ffffff;
-      --surface-soft: #f7f9fb;
-      --border: #e1e6ec;
-      --text: #1f2937;
-      --muted: #64748b;
-      --purple: #5b5f97;
-      --green: #2e7d63;
-      --amber: #b7791f;
-      --red: #b45353;
-      --blue: #2f5d8a;
-      --blue-soft: rgba(47, 93, 138, 0.1);
-      --shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      --surface-soft: #f8fafc;
+      --border: #dfe5f0;
+      --text: #111827;
+      --muted: #4b5563;
+      --purple: #4f46e5;
+      --green: #16a34a;
+      --amber: #d97706;
+      --red: #dc2626;
+      --blue: #2563eb;
+      --blue-soft: rgba(37, 99, 235, 0.11);
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
     body.dark {
-      --bg: #11161d;
-      --surface: #18202b;
-      --surface-soft: #202a38;
-      --border: #2c384a;
-      --text: #e5e9f0;
-      --muted: #98a2b3;
-      --purple: #7d82b8;
-      --green: #4f9a80;
-      --amber: #cfa15a;
-      --red: #c97a7a;
-      --blue: #6b93bd;
-      --blue-soft: rgba(107, 147, 189, 0.14);
-      --shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-soft: #263449;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --purple: #6366f1;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.18);
+      --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; }
     body {
@@ -75,7 +75,7 @@
     }
     .brand-icon {
       width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
-      background: #2f5d8a;
+      background: #2563eb;
       display: grid; place-items: center;
       color: #fff; font-weight: 800; font-size: 0.9rem;
     }
@@ -91,7 +91,7 @@
     .origin-row { display: flex; align-items: center; gap: 10px; }
     .avatar-circle {
       width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
-      background: #475569;
+      background: #dc2626;
       color: #fff; font-weight: 700; font-size: 0.82rem;
       display: grid; place-items: center;
     }
@@ -188,8 +188,18 @@
     .pct-pill { padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
 
     /* Workflow Studio */
-    .studio-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; }
-    @media (max-width: 1020px) { .studio-grid { grid-template-columns: 1fr; } }
+    .studio-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 20px; }
+    .api-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+    .api-grid > .card, .studio-grid > .card { min-width: 0; display: flex; flex-direction: column; }
+    .api-resp {
+      margin: 12px 0 0; padding: 12px; border-radius: 10px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      font-family: ui-monospace, Consolas, monospace; font-size: 0.76rem;
+      width: 100%; max-width: 100%; min-width: 0;
+      height: 220px; overflow: auto;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    @media (max-width: 1020px) { .studio-grid, .api-grid { grid-template-columns: 1fr; } }
     .controls-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 14px; }
     label { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px; }
     select, input[type="text"] {
@@ -242,6 +252,43 @@
     .audit-item { padding: 4px 0; border-bottom: 1px dashed var(--border); }
     .audit-item:last-child { border-bottom: none; }
     code { background: var(--surface-soft); border: 1px solid var(--border); padding: 1px 5px; border-radius: 5px; font-size: 0.82em; }
+
+    /* API Response Toast Notifications */
+    .toast-stack {
+      position: fixed; bottom: 20px; right: 20px; z-index: 90;
+      display: grid; gap: 10px; width: min(380px, calc(100vw - 32px));
+      pointer-events: none;
+    }
+    .api-toast {
+      pointer-events: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+      animation: toastIn 0.2s ease;
+    }
+    .api-toast.ok { border-left-color: var(--green); }
+    .api-toast.err { border-left-color: var(--red); }
+    .api-toast-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.8rem; font-weight: 800; margin-bottom: 4px;
+    }
+    .api-toast-title { display: inline-flex; align-items: center; gap: 7px; }
+    .api-toast-code {
+      font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      color: #fff; background: var(--blue);
+    }
+    .api-toast.ok .api-toast-code { background: var(--green); }
+    .api-toast.err .api-toast-code { background: var(--red); }
+    .api-toast-close {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 1rem; line-height: 1; cursor: pointer; padding: 0 4px;
+    }
+    .api-toast-close:hover { color: var(--text); }
+    .api-toast-msg { font-size: 0.79rem; color: var(--muted); word-break: break-word; }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
     @media (max-width: 820px) {
       .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
@@ -366,9 +413,9 @@
               <div class="svg-stage">
                 <svg viewBox="0 0 760 225" style="width:100%; height:auto; display:block;">
                   <defs>
-                    <marker id="arrow-allow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d63" /></marker>
+                    <marker id="arrow-allow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" /></marker>
                     <marker id="arrow-deny" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" /></marker>
-                    <marker id="arrow-prohibit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b45353" /></marker>
+                    <marker id="arrow-prohibit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" /></marker>
                   </defs>
                   <path id="edge-pending-open" d="M 215 88 Q 295 45 375 88" class="edge-path" />
                   <path id="edge-open-pending" d="M 375 128 Q 295 168 215 128" class="edge-path" />
@@ -475,7 +522,7 @@
 
         <!-- 5. APPLICATION API (Task 02 Integrated) -->
         <section id="view-api" class="view-panel">
-          <div class="studio-grid">
+          <div class="api-grid">
             <div class="card">
               <div class="card-head">
                 <h2 class="card-title">Create Application</h2>
@@ -497,8 +544,8 @@
                   <select id="api_reviewer"><option value="recruiter">recruiter</option><option value="viewer">viewer</option></select>
                 </div>
               </div>
-              <button class="btn-blue" onclick="apiCreateApplication()">Send POST</button>
-              <pre id="apiCreateResp" style="margin-top:12px; padding:10px; border-radius:10px; background:var(--surface-soft); border:1px solid var(--border); font-size:0.75rem; overflow-x:auto; max-height:200px;">Ready to create a synthetic record...</pre>
+              <button class="btn-blue" style="align-self:flex-start;" onclick="apiCreateApplication()">Send POST</button>
+              <pre id="apiCreateResp" class="api-resp">Ready to create a synthetic record...</pre>
             </div>
 
             <div class="card">
@@ -514,14 +561,16 @@
                 </div>
                 <div><label for="api_s_reason">reason (hold / reopen)</label><input type="text" id="api_s_reason" placeholder="Required for hold or reopen" /></div>
               </div>
-              <button class="btn-blue" onclick="apiUpdateStatus()">Send PATCH (as active origin)</button>
-              <pre id="apiStatusResp" style="margin-top:12px; padding:10px; border-radius:10px; background:var(--surface-soft); border:1px solid var(--border); font-size:0.75rem; overflow-x:auto; max-height:200px;">Uses active origin role from sidebar...</pre>
+              <button class="btn-blue" style="align-self:flex-start;" onclick="apiUpdateStatus()">Send PATCH (as active origin)</button>
+              <pre id="apiStatusResp" class="api-resp">Uses active origin role from sidebar...</pre>
             </div>
           </div>
         </section>
       </div>
     </div>
   </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
   <script>
     let records = [];
@@ -963,6 +1012,7 @@
       const box = document.getElementById("transitionResult");
       box.className = "result-banner " + (data.allowed ? "allowed" : "denied");
       box.innerHTML = `<strong>${data.allowed ? "ALLOWED (HTTP 200)" : "DENIED (HTTP 403)"}</strong> &mdash; ${data.reason}`;
+      showApiToast(res.status, `POST /api/transition`, data.reason, data.allowed ? "ok" : "err");
 
       sessionAudit.unshift({
         timestamp: new Date().toISOString(),
@@ -1002,6 +1052,26 @@
       document.getElementById("themeBtn").textContent = isDark ? "Light Mode" : "Dark Mode";
     }
 
+    function showApiToast(statusCode, title, message, kind = "ok") {
+      const stack = document.getElementById("toastStack");
+      if (!stack) return;
+      const el = document.createElement("div");
+      el.className = "api-toast " + kind;
+      el.innerHTML = `
+        <div class="api-toast-head">
+          <span class="api-toast-title">
+            <span class="api-toast-code">HTTP ${statusCode}</span>
+            <span>${title}</span>
+          </span>
+          <button class="api-toast-close" aria-label="Dismiss">&times;</button>
+        </div>
+        <div class="api-toast-msg">${message}</div>
+      `;
+      el.querySelector(".api-toast-close").onclick = () => el.remove();
+      stack.prepend(el);
+      setTimeout(() => { if (el.isConnected) el.remove(); }, 4500);
+    }
+
     async function apiCreateApplication() {
       const payload = {
         application_id: document.getElementById("api_id").value.trim(),
@@ -1018,12 +1088,16 @@
       const data = await res.json();
       document.getElementById("apiCreateResp").textContent = `HTTP ${res.status}\n` + JSON.stringify(data, null, 2);
       if (res.ok) {
+        showApiToast(res.status, "POST /api/applications", `${payload.application_id} created (${payload.status}).`, "ok");
         const recRes = await fetch("/api/records");
         records = await recRes.json();
         renderOverview();
         populateSelect();
         renderOriginAwareMenu();
         renderExplorer();
+      } else {
+        const msg = Array.isArray(data.details) ? data.details.join("; ") : (data.error || "Request failed");
+        showApiToast(res.status, "POST /api/applications", msg, "err");
       }
     }
 
@@ -1042,6 +1116,7 @@
       const data = await res.json();
       document.getElementById("apiStatusResp").textContent = `HTTP ${res.status}\n` + JSON.stringify(data, null, 2);
       if (res.ok) {
+        showApiToast(res.status, `PATCH ${id}/status`, data.message || `Updated to ${payload.status}.`, "ok");
         const recRes = await fetch("/api/records");
         records = await recRes.json();
         renderOverview();
@@ -1050,6 +1125,8 @@
         renderSvgStateMachine();
         renderOriginAwareMenu();
         renderExplorer();
+      } else {
+        showApiToast(res.status, `PATCH ${id}/status`, data.error || "Status update denied.", "err");
       }
     }
 
