@@ -17,6 +17,7 @@ $WorkflowPath = Join-Path $RepoRoot "workflow\candidate-recruiter-workflow.json"
 $RecordsPath = Join-Path $RepoRoot "output\working-output.json"
 $AuditPath = Join-Path $RepoRoot "output\audit-summary.json"
 $ValidationCsvPath = Join-Path $RepoRoot "validation\validation-results.csv"
+$QaSummaryPath = Join-Path $RepoRoot "qa\qa-summary.json"
 $IndexHtmlPath = Join-Path $RepoRoot "web\index.html"
 
 if (-not (Test-Path $RecordsPath)) {
@@ -281,6 +282,10 @@ try {
             elseif ($req.HttpMethod -eq "GET" -and $path -eq "/api/validation") {
                 $rows = @(Import-Csv -Path $ValidationCsvPath)
                 $json = $rows | ConvertTo-Json -Depth 4
+                Send-Response -Response $res -StatusCode 200 -ContentType "application/json" -Body $json
+            }
+            elseif ($req.HttpMethod -eq "GET" -and $path -eq "/api/qa-summary" -and (Test-Path $QaSummaryPath)) {
+                $json = Get-Content -Path $QaSummaryPath -Raw -Encoding UTF8
                 Send-Response -Response $res -StatusCode 200 -ContentType "application/json" -Body $json
             }
             elseif ($req.HttpMethod -eq "POST" -and $path -eq "/api/transition") {
