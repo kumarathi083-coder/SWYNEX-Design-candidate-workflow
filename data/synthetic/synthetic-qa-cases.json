@@ -1,0 +1,104 @@
+{
+  "description": "Clearly labeled [SYNTHETIC] QA test cases verifying invalid transitions and unauthorized access before demo deployment.",
+  "cases": [
+    {
+      "id": "QA-01",
+      "group": "T01",
+      "label": "[SYNTHETIC] Normal baseline list + filter status=open",
+      "method": "GET",
+      "path": "/api/applications?status=open",
+      "payload": null,
+      "expected_http": 200
+    },
+    {
+      "id": "QA-02",
+      "group": "T02",
+      "label": "[SYNTHETIC] Empty body on PATCH status",
+      "method": "PATCH",
+      "path": "/api/applications/APPLICATION-0002/status",
+      "payload": "",
+      "expected_http": 400
+    },
+    {
+      "id": "QA-03",
+      "group": "T02",
+      "label": "[SYNTHETIC] Missing required actor_role field",
+      "method": "PATCH",
+      "path": "/api/applications/APPLICATION-0002/status",
+      "payload": { "status": "open", "actor_role": "", "reason": "Missing actor" },
+      "expected_http": 400
+    },
+    {
+      "id": "QA-04",
+      "group": "T03",
+      "label": "[SYNTHETIC] Invalid status filter constraint violation (archived)",
+      "method": "GET",
+      "path": "/api/applications?status=archived",
+      "payload": null,
+      "expected_http": 400
+    },
+    {
+      "id": "QA-05",
+      "group": "T04",
+      "label": "[SYNTHETIC] Invalid transition: closed -> pending by owner",
+      "method": "PATCH",
+      "path": "/api/applications/APPLICATION-0005/status",
+      "payload": { "status": "pending", "actor_role": "owner", "reason": "Illegal bypass" },
+      "expected_http": 403
+    },
+    {
+      "id": "QA-06",
+      "group": "T04",
+      "label": "[SYNTHETIC] Invalid transition: self-transition open -> open",
+      "method": "PATCH",
+      "path": "/api/applications/APPLICATION-0001/status",
+      "payload": { "status": "open", "actor_role": "recruiter", "reason": "No-op" },
+      "expected_http": 400
+    },
+    {
+      "id": "QA-07",
+      "group": "T05",
+      "label": "[SYNTHETIC] Unauthorized access: viewer attempts pending -> open",
+      "method": "PATCH",
+      "path": "/api/applications/APPLICATION-0002/status",
+      "payload": { "status": "open", "actor_role": "viewer", "reason": "Unauthorized observer" },
+      "expected_http": 403
+    },
+    {
+      "id": "QA-08",
+      "group": "T05",
+      "label": "[SYNTHETIC] Unauthorized access: requester self-approves pending -> open",
+      "method": "PATCH",
+      "path": "/api/applications/APPLICATION-0006/status",
+      "payload": { "status": "open", "actor_role": "requester", "reason": "Self approval" },
+      "expected_http": 403
+    },
+    {
+      "id": "QA-09",
+      "group": "T05",
+      "label": "[SYNTHETIC] Unauthorized access: agent attempts open -> closed",
+      "method": "PATCH",
+      "path": "/api/applications/APPLICATION-0011/status",
+      "payload": { "status": "closed", "actor_role": "agent", "reason": "Unauthorized close" },
+      "expected_http": 403
+    },
+    {
+      "id": "QA-10",
+      "group": "T06",
+      "label": "[SYNTHETIC] Audit guard: owner reopens closed -> open without reason",
+      "method": "PATCH",
+      "path": "/api/applications/APPLICATION-0005/status",
+      "payload": { "status": "open", "actor_role": "owner", "reason": "" },
+      "expected_http": 400
+    },
+    {
+      "id": "QA-11",
+      "group": "T06",
+      "label": "[SYNTHETIC] Audit guard: owner reopens closed -> open with valid reason",
+      "method": "PATCH",
+      "path": "/api/applications/APPLICATION-0005/status",
+      "payload": { "status": "open", "actor_role": "owner", "reason": "QA demo verification reopen" },
+      "expected_http": 200
+    }
+  ]
+}

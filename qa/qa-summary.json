@@ -1,0 +1,132 @@
+﻿{
+    "generated_at_utc":  "2026-12-30T18:15:15Z",
+    "baseline_source":  "data/baseline/task03-working-output.json",
+    "record_count":  25,
+    "total_qa_cases":  11,
+    "passed_cases":  11,
+    "failed_cases":  0,
+    "deploy_gate":  "READY_FOR_DEMO",
+    "cases":  [
+                  {
+                      "qa_id":  "QA-01",
+                      "group":  "T01",
+                      "label":  "[SYNTHETIC] Normal baseline list + filter status=open",
+                      "method":  "GET",
+                      "path":  "/api/applications?status=open",
+                      "expected_http":  200,
+                      "observed_http":  200,
+                      "detail":  "count=12",
+                      "pass_fail":  "PASS"
+                  },
+                  {
+                      "qa_id":  "QA-02",
+                      "group":  "T02",
+                      "label":  "[SYNTHETIC] Empty body on PATCH status",
+                      "method":  "PATCH",
+                      "path":  "/api/applications/APPLICATION-0002/status",
+                      "expected_http":  400,
+                      "observed_http":  400,
+                      "detail":  "Empty request body.",
+                      "pass_fail":  "PASS"
+                  },
+                  {
+                      "qa_id":  "QA-03",
+                      "group":  "T02",
+                      "label":  "[SYNTHETIC] Missing required actor_role field",
+                      "method":  "PATCH",
+                      "path":  "/api/applications/APPLICATION-0002/status",
+                      "expected_http":  400,
+                      "observed_http":  400,
+                      "detail":  "Missing or invalid actor_role \u0027\u0027.",
+                      "pass_fail":  "PASS"
+                  },
+                  {
+                      "qa_id":  "QA-04",
+                      "group":  "T03",
+                      "label":  "[SYNTHETIC] Invalid status filter constraint violation (archived)",
+                      "method":  "GET",
+                      "path":  "/api/applications?status=archived",
+                      "expected_http":  400,
+                      "observed_http":  400,
+                      "detail":  "Invalid status filter \u0027archived\u0027: must be pending, open, or closed.",
+                      "pass_fail":  "PASS"
+                  },
+                  {
+                      "qa_id":  "QA-05",
+                      "group":  "T04",
+                      "label":  "[SYNTHETIC] Invalid transition: closed -\u003e pending by owner",
+                      "method":  "PATCH",
+                      "path":  "/api/applications/APPLICATION-0005/status",
+                      "expected_http":  403,
+                      "observed_http":  403,
+                      "detail":  "Forbidden: prohibited transition closed -\u003e pending.",
+                      "pass_fail":  "PASS"
+                  },
+                  {
+                      "qa_id":  "QA-06",
+                      "group":  "T04",
+                      "label":  "[SYNTHETIC] Invalid transition: self-transition open -\u003e open",
+                      "method":  "PATCH",
+                      "path":  "/api/applications/APPLICATION-0001/status",
+                      "expected_http":  400,
+                      "observed_http":  400,
+                      "detail":  "Invalid self-transition: \u0027APPLICATION-0001\u0027 is already \u0027open\u0027.",
+                      "pass_fail":  "PASS"
+                  },
+                  {
+                      "qa_id":  "QA-07",
+                      "group":  "T05",
+                      "label":  "[SYNTHETIC] Unauthorized access: viewer attempts pending -\u003e open",
+                      "method":  "PATCH",
+                      "path":  "/api/applications/APPLICATION-0002/status",
+                      "expected_http":  403,
+                      "observed_http":  403,
+                      "detail":  "Forbidden: viewer role is read-only.",
+                      "pass_fail":  "PASS"
+                  },
+                  {
+                      "qa_id":  "QA-08",
+                      "group":  "T05",
+                      "label":  "[SYNTHETIC] Unauthorized access: requester self-approves pending -\u003e open",
+                      "method":  "PATCH",
+                      "path":  "/api/applications/APPLICATION-0006/status",
+                      "expected_http":  403,
+                      "observed_http":  403,
+                      "detail":  "Forbidden: \u0027requester\u0027 cannot perform pending -\u003e open.",
+                      "pass_fail":  "PASS"
+                  },
+                  {
+                      "qa_id":  "QA-09",
+                      "group":  "T05",
+                      "label":  "[SYNTHETIC] Unauthorized access: agent attempts open -\u003e closed",
+                      "method":  "PATCH",
+                      "path":  "/api/applications/APPLICATION-0011/status",
+                      "expected_http":  403,
+                      "observed_http":  403,
+                      "detail":  "Forbidden: \u0027agent\u0027 cannot perform open -\u003e closed.",
+                      "pass_fail":  "PASS"
+                  },
+                  {
+                      "qa_id":  "QA-10",
+                      "group":  "T06",
+                      "label":  "[SYNTHETIC] Audit guard: owner reopens closed -\u003e open without reason",
+                      "method":  "PATCH",
+                      "path":  "/api/applications/APPLICATION-0005/status",
+                      "expected_http":  400,
+                      "observed_http":  400,
+                      "detail":  "Audit reason is required for closed -\u003e open.",
+                      "pass_fail":  "PASS"
+                  },
+                  {
+                      "qa_id":  "QA-11",
+                      "group":  "T06",
+                      "label":  "[SYNTHETIC] Audit guard: owner reopens closed -\u003e open with valid reason",
+                      "method":  "PATCH",
+                      "path":  "/api/applications/APPLICATION-0005/status",
+                      "expected_http":  200,
+                      "observed_http":  200,
+                      "detail":  "Status updated: closed -\u003e open",
+                      "pass_fail":  "PASS"
+                  }
+              ]
+}
