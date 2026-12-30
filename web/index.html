@@ -200,6 +200,18 @@
       white-space: pre-wrap; word-break: break-word;
     }
     @media (max-width: 1020px) { .studio-grid, .api-grid { grid-template-columns: 1fr; } }
+
+    /* Recruiter Dashboard (Task 03 Integrated) */
+    .rec-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .rec-chip {
+      height: 31px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-soft); color: var(--muted); font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .rec-chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .rec-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px 0 12px; }
+    .rec-field-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
+    .rec-field-box .k { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .rec-field-box .v { font-size: 0.85rem; font-weight: 700; margin-top: 2px; word-break: break-word; }
     .controls-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 14px; }
     label { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px; }
     select, input[type="text"] {
@@ -566,6 +578,69 @@
             </div>
           </div>
         </section>
+
+        <!-- 6. RECRUITER DASHBOARD (Task 03 Integrated) -->
+        <section id="view-recruiter" class="view-panel">
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+              <div class="rec-chips" id="recStatusChips">
+                <button class="rec-chip active" data-st="" onclick="setRecStatusFilter('')">All</button>
+                <button class="rec-chip" data-st="pending" onclick="setRecStatusFilter('pending')">Pending</button>
+                <button class="rec-chip" data-st="open" onclick="setRecStatusFilter('open')">Open</button>
+                <button class="rec-chip" data-st="closed" onclick="setRecStatusFilter('closed')">Closed</button>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <select id="recReviewerFilter" onchange="loadRecruiterQueue()" style="width:140px;">
+                  <option value="">All Reviewers</option>
+                  <option value="recruiter">recruiter</option>
+                  <option value="viewer">viewer (locked)</option>
+                </select>
+                <select id="recRoleFilter" onchange="loadRecruiterQueue()" style="width:125px;">
+                  <option value="">All Roles</option>
+                  <option value="owner">owner</option>
+                  <option value="agent">agent</option>
+                  <option value="requester">requester</option>
+                </select>
+                <input type="text" id="recSearchInput" placeholder="Search ID..." oninput="loadRecruiterQueue()" style="width:150px;" />
+                <button class="top-btn" onclick="resetRecFilters()">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="api-grid">
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">Application Queue</h2>
+                <span class="pill info" id="recQueueCount">0 records</span>
+              </div>
+              <div class="table-wrap" style="max-height:420px; overflow-y:auto;">
+                <table>
+                  <thead><tr><th>ID</th><th>Role</th><th>Status</th><th>Submitted Date</th><th>Reviewer</th></tr></thead>
+                  <tbody id="recQueueBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">Recruiter Review Screen</h2>
+                <span class="pill info" id="recRevBadge">Select a row</span>
+              </div>
+              <div class="rec-fields" id="recRevFields"></div>
+              <div style="margin-bottom:10px;">
+                <label for="recReasonInput">Review Note / Audit Reason (required for hold or reopen)</label>
+                <input type="text" id="recReasonInput" placeholder="e.g. Shortlisted after screening" />
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                <button class="btn-blue" style="background:var(--green);" onclick="submitRecReview('open')">Shortlist &rarr; open</button>
+                <button class="btn-blue" style="background:var(--amber);" onclick="submitRecReview('pending')">Hold &rarr; pending</button>
+                <button class="btn-blue" style="background:var(--red);" onclick="submitRecReview('closed')">Close &rarr; closed</button>
+              </div>
+              <div style="font-size:0.72rem; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:6px;">Status History</div>
+              <div class="audit-log" id="recRevHistory">Select an application to inspect history.</div>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </div>
@@ -652,7 +727,7 @@
     }
 
     function renderOriginCrumb() {
-      const labels = { overview: "Overview", studio: "Workflow & RBAC", api: "Application API", applications: "Applications", validation: "Validation" };
+      const labels = { overview: "Overview", studio: "Workflow & RBAC", api: "Application API", recruiter: "Recruiter Dashboard", applications: "Applications", validation: "Validation" };
       const prev = originHistory.length > 1 ? originHistory[originHistory.length - 2] : null;
       document.getElementById("originCrumb").innerHTML = `
         <span>Origin: <b>${activeOriginRole}</b></span>
@@ -681,6 +756,10 @@
           <button class="nav-item ${currentView === "api" ? "active" : ""}" onclick="navigateTo('api')">
             <span class="nav-left"><span>&#128268;</span><span class="hide-collapsed">Application API</span></span>
             <span class="nav-badge hide-collapsed">REST</span>
+          </button>
+          <button class="nav-item ${currentView === "recruiter" ? "active" : ""}" onclick="navigateTo('recruiter'); loadRecruiterQueue();">
+            <span class="nav-left"><span>&#128203;</span><span class="hide-collapsed">Recruiter Dashboard</span></span>
+            <span class="nav-badge hide-collapsed">T03</span>
           </button>
         </div>
 
@@ -1127,6 +1206,101 @@
         renderExplorer();
       } else {
         showApiToast(res.status, `PATCH ${id}/status`, data.error || "Status update denied.", "err");
+      }
+    }
+
+    let recActiveStatus = "";
+
+    function setRecStatusFilter(st) {
+      recActiveStatus = st;
+      document.querySelectorAll("#recStatusChips .rec-chip").forEach(c => c.classList.toggle("active", c.dataset.st === st));
+      loadRecruiterQueue();
+    }
+
+    function resetRecFilters() {
+      recActiveStatus = "";
+      document.getElementById("recReviewerFilter").value = "";
+      document.getElementById("recRoleFilter").value = "";
+      document.getElementById("recSearchInput").value = "";
+      setRecStatusFilter("");
+    }
+
+    async function loadRecruiterQueue() {
+      const params = new URLSearchParams();
+      if (recActiveStatus) params.set("status", recActiveStatus);
+      const rv = document.getElementById("recReviewerFilter").value;
+      const rl = document.getElementById("recRoleFilter").value;
+      const q = document.getElementById("recSearchInput").value.trim();
+      if (rv) params.set("reviewer_role", rv);
+      if (rl) params.set("role", rl);
+      if (q) params.set("search", q);
+
+      const res = await fetch(`/api/applications?${params.toString()}`);
+      const json = await res.json();
+      if (!res.ok) {
+        showApiToast(res.status, "GET /api/applications", json.error || "Filter error", "err");
+        return;
+      }
+      const rows = json.data || [];
+      document.getElementById("recQueueCount").textContent = `${rows.length} records`;
+      if (rows.length === 0) {
+        document.getElementById("recQueueBody").innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:16px;">No matching records.</td></tr>`;
+        return;
+      }
+      if (!selectedId || !records.some(r => r.application_id === selectedId)) selectedId = rows[0].application_id;
+      document.getElementById("recQueueBody").innerHTML = rows.map(r => `
+        <tr style="cursor:pointer; ${r.application_id === selectedId ? "background:var(--blue-soft);" : ""}" onclick="selectedId='${r.application_id}'; loadRecruiterQueue();">
+          <td><code>${r.application_id}</code></td>
+          <td>${r.role}</td>
+          <td><span class="pill ${r.status === "open" ? "ok" : r.status === "pending" ? "warn" : "info"}">${r.status}</span></td>
+          <td>${r.submitted_date}</td>
+          <td>${r.reviewer_role === "viewer" && r.status !== "closed" ? '<span class="pill bad">viewer</span>' : r.reviewer_role}</td>
+        </tr>
+      `).join("");
+      renderRecReviewScreen();
+    }
+
+    function renderRecReviewScreen() {
+      const rec = records.find(r => r.application_id === selectedId);
+      if (!rec) return;
+      const badge = document.getElementById("recRevBadge");
+      badge.className = "pill " + (rec.status === "open" ? "ok" : rec.status === "pending" ? "warn" : "info");
+      badge.textContent = rec.status;
+      document.getElementById("recRevFields").innerHTML = `
+        <div class="rec-field-box"><div class="k">application_id</div><div class="v">${rec.application_id}</div></div>
+        <div class="rec-field-box"><div class="k">role (submitter)</div><div class="v">${rec.role}</div></div>
+        <div class="rec-field-box"><div class="k">submitted_date</div><div class="v">${rec.submitted_date} ${rec.submitted_date_is_iso ? '<span class="pill ok">ISO</span>' : '<span class="pill warn">Non-ISO</span>'}</div></div>
+        <div class="rec-field-box"><div class="k">reviewer_role</div><div class="v">${rec.reviewer_role}</div></div>
+      `;
+      const hist = Array.isArray(rec.status_history) ? rec.status_history : [];
+      document.getElementById("recRevHistory").innerHTML = hist.length
+        ? hist.map(h => `<div class="audit-item"><b>${h.from_status || "init"} &rarr; ${h.to_status}</b> · actor=<code>${h.actor_role}</code>${h.reason ? " · " + h.reason : ""}</div>`).join("")
+        : "No history recorded.";
+    }
+
+    async function submitRecReview(newStatus) {
+      if (!selectedId) return;
+      const reason = document.getElementById("recReasonInput").value.trim();
+      const res = await fetch(`/api/applications/${encodeURIComponent(selectedId)}/status`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: newStatus, actor_role: activeOriginRole, reason })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        showApiToast(res.status, `Review ${selectedId}`, data.message || `Updated to ${newStatus}`, "ok");
+        document.getElementById("recReasonInput").value = "";
+        const recRes = await fetch("/api/records");
+        records = await recRes.json();
+        renderOverview();
+        populateSelect();
+        renderDualLens();
+        renderSvgStateMachine();
+        renderOriginAwareMenu();
+        renderExplorer();
+        loadRecruiterQueue();
+      } else {
+        showApiToast(res.status, `Review ${selectedId}`, data.error || "Transition denied", "err");
       }
     }
 

@@ -151,13 +151,27 @@ try {
                 Send-Response -Response $res -StatusCode 200 -ContentType "application/json" -Body $health
             }
             elseif ($req.HttpMethod -eq "GET" -and $path -eq "/api/applications") {
-                $items = @($Store.ToArray())
                 $st = [string]$req.QueryString["status"]
                 $rl = [string]$req.QueryString["role"]
                 $rv = [string]$req.QueryString["reviewer_role"]
+                $q  = ([string]$req.QueryString["search"]).Trim().ToLowerInvariant()
+                if (-not [string]::IsNullOrWhiteSpace($st) -and (@("pending","open","closed") -notcontains $st)) {
+                    Send-Response -Response $res -StatusCode 400 -ContentType "application/json" -Body ([PSCustomObject]@{ error = "Invalid status filter '$st': must be pending, open, or closed." } | ConvertTo-Json)
+                    continue
+                }
+                if (-not [string]::IsNullOrWhiteSpace($rl) -and (@("owner","agent","requester") -notcontains $rl)) {
+                    Send-Response -Response $res -StatusCode 400 -ContentType "application/json" -Body ([PSCustomObject]@{ error = "Invalid role filter '$rl'." } | ConvertTo-Json)
+                    continue
+                }
+                if (-not [string]::IsNullOrWhiteSpace($rv) -and (@("recruiter","viewer") -notcontains $rv)) {
+                    Send-Response -Response $res -StatusCode 400 -ContentType "application/json" -Body ([PSCustomObject]@{ error = "Invalid reviewer_role filter '$rv'." } | ConvertTo-Json)
+                    continue
+                }
+                $items = @($Store.ToArray())
                 if (-not [string]::IsNullOrWhiteSpace($st)) { $items = @($items | Where-Object { $_.status -eq $st }) }
                 if (-not [string]::IsNullOrWhiteSpace($rl)) { $items = @($items | Where-Object { $_.role -eq $rl }) }
                 if (-not [string]::IsNullOrWhiteSpace($rv)) { $items = @($items | Where-Object { $_.reviewer_role -eq $rv }) }
+                if (-not [string]::IsNullOrWhiteSpace($q))  { $items = @($items | Where-Object { $_.application_id.ToLowerInvariant().Contains($q) }) }
                 $body = [PSCustomObject]@{ count = $items.Count; data = @($items) } | ConvertTo-Json -Depth 8
                 Send-Response -Response $res -StatusCode 200 -ContentType "application/json" -Body $body
             }
